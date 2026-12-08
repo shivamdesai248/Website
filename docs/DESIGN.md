@@ -36,7 +36,7 @@ Rules:
 
 ## 2. Light and dark mode
 
-- **Light is the default.** Dark mode exists only when `features.themeToggle` is true.
+- **Light is the default** (`defaultTheme` in `site.config.ts`). Visitors can switch with the toggle when `features.themeToggle` is true; their choice is remembered.
 - Every component must work in both themes — check both before calling work done.
 - Images that only suit one theme use `class="theme-dark-only"` / `class="theme-light-only"` (e.g. hero night/day photos).
 - Fades and overlays use `--bg` / `--bg-rgb`, never black/white, so they work in both themes.

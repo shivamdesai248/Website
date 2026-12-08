@@ -40,14 +40,17 @@ export const site = {
   url: env.SITE_URL || 'https://shivamdesai248.github.io',
   base: env.SITE_BASE || '/',
 
+  /** Theme a first-time visitor sees ('dark' or 'light'). The toggle remembers a visitor's own choice. */
+  defaultTheme: 'light' as 'dark' | 'light',
+
   features: {
     /** Blog pages, nav link and "Latest writing" section. */
     blog: flag('SITE_BLOG', true),
     /** Design gallery page and nav link (and its home section, if listed in homeSections). */
     design: flag('SITE_DESIGN', true),
     /** Embedded C++ notes: /cpp hub, topic pages and nav link. */
-    cpp: flag('SITE_CPP', true),
-    /** Light/dark toggle. When false the site is the default mode only. */
+    cpp: flag('SITE_CPP', false),
+    /** Light/dark toggle. When false the site is `defaultTheme` only. */
     themeToggle: flag('SITE_THEME_TOGGLE', true),
     /** Include posts/items marked `draft: true` (for previewing only — keep false). */
     showDrafts: flag('SITE_DRAFTS', false),

@@ -35,8 +35,9 @@ gallery:
     alt: A SOAR rocket clearing the launch tower on a bright flame above a cloud of dust
   - image: ./team-aegis-selfie.jpg
     alt: SOAR members posing with the Aegis rocket, shot from below
-  - image: ./team-full-rocket-2.jpg
-    alt: The SOAR team kneeling and standing behind the Ouroboros rocket
+  - video: /videos/soar/static-fire-gopro.mp4
+    alt: GoPro view from inside the test bay as the Aegis hybrid motor lights and burns during a static fire
+    aspect: 4/3
   - image: ./team-mission-control.jpg
     alt: SOAR members at the launch control tent watching the screens
   - image: ./launch-ascent.jpg
@@ -46,15 +47,24 @@ gallery:
     aspect: 4/3
   - image: ./team-rail-film.jpg
     alt: SOAR members working beside the rocket on the launch rail, shot on film
+  - video: /videos/soar/static-fire-drone.mp4
+    alt: Drone view from above as the Aegis motor fires inside its test bay
+    aspect: 4/3
   - video: /videos/soar/launch-hillside.mp4
     alt: A SOAR rocket lifting off the tower in front of a dirt hill and climbing out of frame
     aspect: 480/852
   - image: ./team-aegis-7.jpg
     alt: Four SOAR members standing beside the Aegis rocket
+  - video: /videos/soar/static-fire-thermal.mp4
+    alt: Thermal camera view of an Aegis static fire, the plume glowing white-hot
+    aspect: 4/3
   - image: ./launch-sky.jpg
     alt: A SOAR rocket climbing into a blue sky trailing white smoke
   - image: ./team-aegis-8.jpg
     alt: A close-up selfie of SOAR members next to the Aegis rocket
+  - video: /videos/soar/static-fire-drone-2.mp4
+    alt: Second drone view from above of an Aegis static fire, smoke drifting across the grass
+    aspect: 4/3
 ---
 
 SOAR, the University of Calgary's Student Organization for Aerospace Research, is where I got the most out of my degree. Working on the Ouroboros I, Ouroboros II and Aegis hybrid rockets, I built up real experience in mechanical design, manufacturing, embedded software, electronics and systems design.

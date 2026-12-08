@@ -65,6 +65,8 @@ From here my friend and team captain, Andrew, took over the decals. With his wor
 
 ![A team member leaning over the polished pressure vessel, pressing a gold vine decal into place](./apply-pressure-vessel.jpg "Vines going onto the pressure vessel") ![A team member peeling a decal sheet beside a finished section with the AEGIS wordmark](./apply-wordmark.jpg "Peeling the next sheet beside the wordmark")
 
+![Peeling the transfer tape off the sponsor decal on the polished body tube, revealing the University of Calgary, Ansys, Altium and Siemens logos](/videos/aegis/aegis-decal-peel.mp4#loop "Peeling back the transfer tape on the sponsor section {width=45%}")
+
 ![Hands smoothing a large clear decal sheet with gold vines onto a white body tube](./apply-decal-sheet.jpg "Smoothing a sheet down") ![A finished section with gold vines in the foreground while team members keep working behind it](./vines-in-trailer.jpg "A finished section, with work carrying on behind")
 
 ![Close-up of the nose cone decals: University of Calgary, 707 and the SOAR logo](./decals-nose.jpg "Nose cone and recovery section") ![Close-up of the AEGIS wordmark and motto with gold vines on the white body tube](./decals-wordmark.jpg "The wordmark and motto")

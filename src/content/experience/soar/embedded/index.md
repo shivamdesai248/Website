@@ -13,42 +13,181 @@ stats:
   - { value: '4', label: Years }
   - { value: '3', label: Rockets }
 gallery:
-  - image: ./avionics-architecture.png
-    alt: Avionics system architecture diagram
-    caption: Avionics system architecture
-  - image: ./block-diagram.png
-    alt: Avionics block diagram
-    caption: Avionics block diagram
-  - image: ./bench-testing.jpg
-    alt: Shivam testing avionics hardware at a lab bench
-    caption: Bench testing avionics hardware
-  - image: ./board-stack.jpg
-    alt: Stack of avionics circuit boards in a 3D-printed frame
-    caption: Avionics board stack
-  - image: ./pcb-red.png
-    alt: Red avionics printed circuit board
-    caption: Avionics PCB
+  - image: ./flight-board-in-hand.jpg
+    alt: "A hand resting beside a green SOAR avionics card with a gold edge connector, on a table at competition"
+    caption: "A daughter board for the modular stack"
+  - image: ./diagram-upper-rocket.png
+    alt: "Systems diagram of the upper rocket: camera bay, avionics board stack on a CAN bus, battery packs and upper plumbing sensors"
+    caption: "Upper rocket systems diagram"
+  - image: ./diagram-condensed.png
+    alt: "Condensed avionics systems diagram showing camera bay, avionics bay and upper plumbing"
+    caption: "Condensed avionics architecture"
+  - image: ./diagram-rocket-gse.png
+    alt: "Diagram of the rocket to ground systems interface over the umbilical and radio"
+    caption: "Rocket to ground systems interface"
+  - image: ./state-machine.png
+    alt: "Rocket state machine diagram from pre-launch through ignition, launch, recovery and abort"
+    caption: "Rocket state machine"
+  - image: ./av-bay-render.png
+    alt: "CAD render of the avionics bay with boards mounted between rails, front and back views"
+    caption: "Avionics bay CAD"
+  - image: ./pcb-layout.jpg
+    alt: "PCB layout of a small sensor board on screen"
+    caption: "PCB layout"
+  - image: ./pcb-panel.jpg
+    alt: "Bare panel of green and blue avionics PCBs taped to a table"
+    caption: "Fresh boards from fab"
+  - image: ./pmb-closeup.jpg
+    alt: "Close-up of the blue power management board"
+    caption: "Power management board"
+  - image: ./mcu-closeup.jpg
+    alt: "Close-up of a white avionics board with an STM32 microcontroller and CAN lines"
+    caption: "Flight board microcontroller"
+  - image: ./sensor-board.jpg
+    alt: "Small assembled green sensor PCB"
+    caption: "Assembled sensor board"
   - image: ./pcb-blue.png
-    alt: Blue avionics printed circuit board
-    caption: Avionics PCB
+    alt: "Blue power management printed circuit board"
+    caption: "Ouroboros power management board"
+  - image: ./pcb-red.png
+    alt: "Red avionics printed circuit board"
+    caption: "Ouroboros avionics board"
+  - image: ./bench-testing.jpg
+    alt: "Inspecting a PCB under a digital microscope"
+    caption: "Rework under the microscope"
+  - image: ./probing-ring-board.jpg
+    alt: "Probing a curved ring-shaped PCB with a multimeter"
+    caption: "Continuity checks"
+  - image: ./ground-system-testing.jpg
+    alt: "Lab bench with the ground system enclosure, a laptop and test electronics set up for testing"
+    caption: "Ground system testing"
+  - image: ./pmb-testing.jpg
+    alt: "Power management board under test on a lab bench with a laptop, power supply and oscilloscope"
+    caption: "Power management board testing"
+  - image: ./motherboard-fcb-testing.jpg
+    alt: "Flight control board plugged into the motherboard on a lab table, wired to test leads"
+    caption: "Initial motherboard and flight control board testing"
+  - image: ./backplane-bringup.jpg
+    alt: "Daughter boards plugged into the backplane during bring-up, lit by status LEDs"
+    caption: "Backplane bring-up"
+  - image: ./board-stack.jpg
+    alt: "Stack of avionics circuit boards in a 3D-printed frame"
+    caption: "Early stack prototype"
+  - image: ./stack-chassis.jpg
+    alt: "Avionics boards installed in a metal chassis"
+    caption: "Stack in its chassis"
+  - image: ./stack-gold.jpg
+    alt: "Gold anodised modular avionics stack with power board in the base"
+    caption: "Modular avionics stack"
+  - image: ./stack-wired.jpg
+    alt: "Assembled and wired avionics stack with radio module mounted on the side"
+    caption: "Stack wired up"
+  - image: ./integration-bench.jpg
+    alt: "Avionics boards and harnesses laid out on a table for integration testing"
+    caption: "Integration testing"
+  - image: ./stack-plumbing-integration.jpg
+    alt: "Avionics stack connected to the upper plumbing on a table"
+    caption: "Integration with the plumbing"
+  - image: ./stack-competition.jpg
+    alt: "Avionics stack being checked at competition next to the rocket"
+    caption: "Final checks at competition"
+  - image: ./battery-pack-render.png
+    alt: "CAD render of an enclosed battery pack with its BMS board"
+    caption: "Battery pack CAD"
+  - image: ./battery-packs.jpg
+    alt: "3D-printed battery pack prototypes holding cylindrical cells"
+    caption: "Battery pack prototypes"
+  - image: ./battery-pack-test.jpg
+    alt: "Measuring a battery pack voltage with a multimeter"
+    caption: "Battery pack testing"
+  - image: ./plumbing-bay-board.jpg
+    alt: "Plumbing bay board installed inside a rocket bulkhead"
+    caption: "Plumbing bay board"
+  - image: ./fill-system-board.jpg
+    alt: "Fill system board mounted inside the rocket control unit enclosure"
+    caption: "Fill system board"
+  - image: ./rocket-control-unit.jpg
+    alt: "Open rocket control unit enclosure lit with blue LEDs"
+    caption: "Rocket control unit"
+  - image: ./ground-gui.jpg
+    alt: "Ground station GUI showing the fill system, valves and sensor readouts"
+    caption: "Ground station GUI"
+documents:
+  - title: Avionics Technical Baseline
+    file: documents/soar/avionics-technical-baseline.pdf
+    description: "The baseline we wrote for the new modular avionics, covering the CAN bus board stack, power, battery packs, software and ground systems."
 ---
 
-## Overview
+<!-- ## Overview
 
-On SOAR's avionics team I worked on the software that flies the rocket and the hardware it runs on. That meant writing flight software, defining how the avionics fit together, and testing it all on the bench and on the pad.
+Started on the avionics software team, writing RTOS drivers such as the implementation of the FreeRTOS timer library. Along with software I found myself spending time on avionics testing and integration.
 
 ## Flight software
 
-- Worked on a real-time embedded operating system in **C++ and FreeRTOS**.
-- For **Ouroboros**: software timers, state transitions, failure callbacks, and **Protocol Buffers** serialisation over UART.
-- For the **Aegis flight control board**: OS-level messaging, sensor drivers and integration of safety-critical systems.
+I joined the team during a time of a refactor. My team lead Chris was working on a transition from the previous, more simple, bare metal system to an RTOS built on FreeRTOS in C++. I went on to write a whole range of software from sensor drivers to higher level RTOS code. 
 
-## Avionics architecture
+I developed a thread safe publish subscribe messaging system aimed at decoupling our system modules, resulting in a much more maintainable architecture. I worked on implementations of a hierarchial state machine, primarily designed to provide a mechanism to perform instantaneous safety-critical state transitions.
 
-- Led the integration and testing of the electrical and embedded avionics for **Ouroboros**.
-- Defined the high-level architecture of a new **modular avionics system** for Aegis and Athena, covering both onboard and ground avionics.
+I wrote sensor drivers to acquire data from flight critical sensors such as pressure transducers, thermocouples and IMUs. I worked with communications protocols and messaging formats including I2C, SPI, UART, CAN, RS485, protocol buffers and COBS encoding.
 
-## Hardware and testing
+Over the years I wrote software for various boards on the rocket and ground systems including our flight control board, plumbing bay control boards, and the fill control boards. 
 
-- Assembled and debugged PCBs from Altium designs, using reflow soldering, oscilloscopes, logic analysers, multimeters and bench supplies.
-- Tested the main engine valve and onboard sensors: pressure transducers, thermocouples and infrared sensors.
+## Avionics integration and systems design
+
+Working on my first hybrid rocket Ouroboros I got the opportunity to work on a pre-designed architecture and understand the components that go together and need to be planned to make a safety critical system. From the planning of features such as software watchdogs, to failed message transports, hardware fault detection, and manual overrides and aborts.
+
+Using this knowledge I was able to successfully lead the avionics team through another redesign of Ouroboros's avionics systems and eventually a successful launch and win at Spaceport America Cup 2024.
+
+As a final hoorah I design a completely new idea and architecture, inspired by satellite busses and computers. I wanted to design an extremely modular avionics system to solve many pain points I had experienced over the years. Previous SOAR system designs had been heavily coupled, and complex to modify. This made accomodating last minute requests from the propulsion team for tests and launches almost impossible. Requests made to add new/more sensors SHOULD be easy to accomodate but in our case it was not. Additionally, with a heavily coupled system every node can be a critical failure point.
+
+This new architecture involved the connection of all system nodes (PCBs) in the avionics bay, and ground systems through a common bus, in our case with CANBus. Multiple daughter boards would now be connected to each other through a common motherboard that they plugged into (think RAM sticks into a computers motherboard). This would now mean that we could expand capabilities much easier (add more sensor board as needed), and debug the systems extremely efficiently. Just pull the node not working and replace it in time critical scenarios such as competitions.
+
+This was all complemented through my mechanical design talked about in the SOAR Mechanical design section.
+
+We were able to design, manufacture, test and launch this system for the Aegis hybrid rocket at the International Rocket Collegiate Competition 2026, but unfortunately the ground systems were not completed in time.
+
+## Avionics and Propulsion Testing
+
+A huge part of my time on SOAR was taken up by testing. We often worked with an extremely small software team completing last minute testing of all hardware in ridculously short amounts of time. This time bringing up the hardware is where I gained a wealth of my knowledge in embedded systems. I read schematics, Altium pcb designs, used oscilloscopes, logic analyzers, multimeters, power supplies, and made modifications on board to fix issues and solve bugs.
+
+Over the years I solved issues with sensors we used such as infrared sensors, pressure transducers, thermocouples and load cells, in these cases through system redesigns from first principles. These issues included spurious sensor noise, incorrect ADC references and resolution issues. 
+
+I directly worked with the propulsion team during testing of the fill systems, rocket valves, static fires and full system tests. I worked with and diagnosed issues with electronics setups at our testing facilities where we used a NI DAQ along with labview. I worked through interesting issues such as signal leak through DAQ channels, creating testing programs in LabView and diagnosing sensor connection issues (shielding and otherwise) with the test setups. -->
+
+## Overview
+
+I started on the avionics software team, writing RTOS drivers such as our implementation of the FreeRTOS timer library. Alongside the software, I found myself spending more and more time on avionics testing and integration.
+
+## Flight software
+
+I joined the team in the middle of a refactor. My team lead, Chris, was moving us from the previous, simpler bare-metal system to an RTOS built on FreeRTOS in C++. I went on to write a whole range of software, from sensor drivers to higher-level RTOS code.
+
+I developed a thread-safe publish–subscribe messaging system to decouple our system modules, which made the architecture much more maintainable. I also worked on implementations of a hierarchical state machine, designed primarily to perform instantaneous, safety-critical state transitions.
+
+I wrote drivers to acquire data from flight-critical sensors such as pressure transducers, thermocouples and IMUs, and worked with communication protocols and message formats including I2C, SPI, UART, CAN, RS-485, Protocol Buffers and COBS encoding.
+
+Over the years I wrote software for many boards on the rocket and ground systems, including the flight control board, the plumbing bay control boards and the fill control boards.
+
+## Avionics integration and systems design
+
+On my first hybrid rocket, Ouroboros, I worked within an existing architecture and learned what has to be planned for a safety-critical system to come together: software watchdogs, handling failed message transports, hardware fault detection, and manual overrides and aborts.
+
+Using that knowledge, I led the avionics team through another redesign of the Ouroboros avionics, ending in a successful launch and a win at the 2024 Spaceport America Cup.
+
+As a final hurrah, I designed a completely new architecture inspired by satellite buses and flight computers. I wanted an extremely modular avionics system that solved the pain points I had run into over the years. Previous SOAR designs were tightly coupled and hard to modify, which made last-minute requests from the propulsion team for tests and launches almost impossible to accommodate. Adding new sensors *should* be easy, but in our case it wasn't, and in a tightly coupled system every node is a potential single point of failure.
+
+The new architecture connects every node (PCB) in the avionics bay and the ground systems over a common CAN bus. Daughter boards plug into a shared motherboard, like RAM sticks in a computer, so we can add capability by adding another sensor board, and debug far more efficiently: in a time-critical moment like competition, you just pull the faulty node and swap in a new one.
+
+The mechanical side of this is covered in [Mechanical engineering page](/experience/soar/mechanical/).
+
+We designed, manufactured, tested and launched this system on the Aegis hybrid rocket at the International Rocket Collegiate Competition 2026, though the ground systems weren't finished in time.
+
+## Avionics and propulsion testing
+
+A huge part of my time on SOAR went into testing. With a very small software team, we often had to test all of the hardware in ridiculously short windows, and that hardware bring-up is where I learned most of what I know about embedded systems: reading schematics and Altium PCB layouts, using oscilloscopes, logic analysers, multimeters and power supplies, and reworking boards to fix hardware issues and bugs.
+
+Over the years I solved problems with the sensors we used, including infrared sensors, pressure transducers, thermocouples and load cells, often by redesigning the system from first principles. The issues ranged from spurious sensor noise to incorrect ADC references and resolution problems.
+
+I worked directly with the propulsion team during tests of the fill systems, rocket valves, static fires and full-system tests. At our test facilities, which used an NI DAQ with LabVIEW, I diagnosed electronics problems such as signal bleeding between DAQ channels and sensor connection faults (shielding and otherwise), and wrote test programs in LabVIEW.
+
+Finally, testing systems in competitions, making fixes and designing workarounds is where I built the most resilience, because I had to do it quickly and well in high-stakes, high-pressure situations. At competitions I've dealt with failed sensors and valves, and had to redesign and implement new workarounds on the spot. This includes drilling through PCBs potted in resin to fix power issues!
