@@ -4,13 +4,18 @@
  * Big link rows in the "Next ↗" style: file type + size label, title, lime arrow.
  * Files live in public/documents/<page>/; frontmatter gives the path relative to public/.
  * PDFs open in a new tab; other types (e.g. .pptx) download.
+ * Items with `href` instead of `file` are external links (e.g. GitHub): they open in a
+ * new tab and the label shows the site and path (used for the "Code" section).
  */
 import { publicFileSize } from '../lib/file-info.mjs';
 import { url } from '../lib/url';
 
 export interface DocItem {
   title: string;
-  file: string;
+  /** Path inside public/ (a file to open or download). */
+  file?: string;
+  /** External URL (instead of file). */
+  href?: string;
   description?: string;
 }
 interface Props {
@@ -18,6 +23,15 @@ interface Props {
   title?: string;
 }
 const { items, title = 'Documents' } = Astro.props;
+const headingId = `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-title`;
+
+function linkLabel(href: string): string {
+  const u = new URL(href);
+  const host = u.hostname.replace(/^www\./, '');
+  const name = host === 'github.com' ? 'GitHub' : host;
+  const path = u.pathname.replace(/^\/|\/$/g, '');
+  return path ? `${name} · ${host === 'github.com' ? path : host + '/' + path}` : name;
+}
 
 const TYPES: Record<string, string> = {
   '.pdf': 'PDF',
@@ -35,7 +49,10 @@ function fmtSize(bytes: number): string {
 }
 
 const rows = items.map((d) => {
-  const rel = d.file.replace(/^\/+/, '');
+  if (d.href) {
+    return { ...d, href: d.href, meta: linkLabel(d.href), external: true, isPdf: false };
+  }
+  const rel = (d.file ?? '').replace(/^\/+/, '');
   const size = fmtSize(publicFileSize(rel));
   const ext = (rel.match(/\.[^./]+$/)?.[0] ?? '').toLowerCase();
   const isPdf = ext === '.pdf';
@@ -44,18 +61,19 @@ const rows = items.map((d) => {
     href: url(`/${rel}`),
     meta: [TYPES[ext] ?? ext.slice(1).toUpperCase(), size].filter(Boolean).join(' · '),
     isPdf,
+    external: false,
   };
 });
 ---
-<section class="container docs-wrap" aria-labelledby="docs-title">
-  <h2 id="docs-title" class="h-display docs-title">{title}</h2>
+<section class="container docs-wrap" aria-labelledby={headingId}>
+  <h2 id={headingId} class="h-display docs-title">{title}</h2>
   <ul class="docs">
     {
       rows.map((r) => (
         <li>
           <a
             href={r.href}
-            {...(r.isPdf ? { target: '_blank', rel: 'noopener' } : { download: '' })}
+            {...(r.external || r.isPdf ? { target: '_blank', rel: 'noopener' } : { download: '' })}
           >
             <span class="label">{r.meta}</span>
             <span class="doc-title">
@@ -72,6 +90,10 @@ const rows = items.map((d) => {
 <style>
   .docs-wrap {
     padding-bottom: clamp(48px, 7vw, 96px);
+  }
+  /* Two lists in a row (Documents, then Code): keep them close. */
+  .docs-wrap + .docs-wrap {
+    margin-top: calc(-1 * clamp(16px, 3vw, 48px));
   }
   .docs-title {
     margin: 0 0 clamp(12px, 2vw, 20px);

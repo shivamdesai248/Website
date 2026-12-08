@@ -112,6 +112,13 @@ gallery:
   - image: ./ground-gui.jpg
     alt: "Ground station GUI showing the fill system, valves and sensor readouts"
     caption: "Ground station GUI"
+links:
+  - title: "SOAR on GitHub (current)"
+    href: https://github.com/UCSOAR
+    description: "Where SOAR's code lives now: the FreeRTOS-based SOAR operating system, H743 board templates and firmware for the fill system, DAQ and other boards."
+  - title: "SOAR on GitHub (earlier)"
+    href: https://github.com/StudentOrganisationForAerospaceResearch
+    description: "The team's earlier organisation, including the avionics software, ground control and launch system code from past rockets."
 documents:
   - title: Avionics Technical Baseline
     file: documents/soar/avionics-technical-baseline.pdf

@@ -26,6 +26,8 @@ interface Props {
   coverFit?: 'cover' | 'contain';
   gallery?: GalleryItem[];
   documents?: DocItem[];
+  /** External links (GitHub etc.), shown under "Code" after Documents. */
+  links?: DocItem[];
   related?: CollectionEntry<'blog'>[];
   next?: { href: string; title: string; label?: string };
   /** Optional wide photo shown first, under the back link (e.g. a team photo). */
@@ -49,6 +51,7 @@ const {
   coverFit = 'cover',
   gallery = [],
   documents = [],
+  links = [],
   related = [],
   next,
   heroPhoto,
@@ -129,6 +132,10 @@ const {
 
     {
       documents.length > 0 && <Documents items={documents} />
+    }
+
+    {
+      links.length > 0 && <Documents items={links} title="Code" />
     }
 
     {

@@ -49,6 +49,7 @@ const nextLink = { href: url(`/experience/${next.id}`), title: next.data.title }
       coverFit={d.coverFit}
       gallery={d.gallery}
       documents={d.documents}
+      links={d.links}
       related={related}
       next={nextLink}
       heroPhoto={d.heroPhoto}
@@ -110,6 +111,8 @@ const nextLink = { href: url(`/experience/${next.id}`), title: next.data.title }
         {d.gallery.length > 0 && <Gallery items={d.gallery} />}
 
         {d.documents.length > 0 && <Documents items={d.documents} />}
+
+        {d.links.length > 0 && <Documents items={d.links} title="Code" />}
 
         {related.length > 0 && (
           <section class="container related">

@@ -25,6 +25,11 @@ const documents = z
   .array(z.object({ title: z.string(), file: z.string(), description: z.string().optional() }))
   .default([]);
 
+/** Optional external links (e.g. GitHub), shown in the same style as Documents under the title "Code". */
+const links = z
+  .array(z.object({ title: z.string(), href: z.string(), description: z.string().optional() }))
+  .default([]);
+
 const experienceSlugs = ['astropulse', 'soar', 'garmin'] as const;
 
 /** Experience pages: src/content/experience/<slug>/index.md */
@@ -48,6 +53,7 @@ const experience = defineCollection({
       stats: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
       gallery: gallery(image),
       documents,
+      links,
       /**
        * Optional wide photo shown first on the page (e.g. a team photo). Used by
        * experience pages that are split into tracks (see the `tracks` collection).
@@ -89,6 +95,7 @@ const tracks = defineCollection({
       stats: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
       gallery: gallery(image),
       documents,
+      links,
     }),
 });
 
