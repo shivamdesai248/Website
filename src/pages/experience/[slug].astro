@@ -28,7 +28,7 @@ interface Props {
 }
 const { entry, next } = Astro.props;
 const d = entry.data;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
 const related = (await getPosts()).filter((p) => p.data.experience === entry.id);
 const tracks = await getTracks(entry.id);
 const nextLink = { href: url(`/experience/${next.id}`), title: next.data.title };
@@ -43,6 +43,7 @@ const nextLink = { href: url(`/experience/${next.id}`), title: next.data.title }
       summary={d.summary}
       role={d.role}
       tags={d.tags}
+      headings={headings}
       stats={d.stats}
       cover={d.coverOnPage ? d.cover : undefined}
       coverAlt={d.coverAlt}

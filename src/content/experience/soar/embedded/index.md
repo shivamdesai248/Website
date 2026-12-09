@@ -3,7 +3,7 @@ title: Embedded engineering
 summary: Flight software, avionics architecture and testing, and hardware bring up for SOAR's hybrid rockets, from the Ouroboros flight computer to a modular avionics system for Aegis and future rockets.
 order: 1
 tags: [C++, FreeRTOS, Protocol Buffers, Avionics architecture, PCB bring-up]
-cover: ./cover-stack.png
+cover: ./media/cover-stack.png
 coverAlt: Render of a stack of avionics circuit boards plugged into a backplane
 coverFit: contain
 coverOnPage: false  # card image only
@@ -13,103 +13,103 @@ stats:
   - { value: '4', label: Years }
   - { value: '3', label: Rockets }
 gallery:
-  - image: ./flight-board-in-hand.jpg
+  - image: ./media/flight-board-in-hand.jpg
     alt: "A hand resting beside a green SOAR avionics card with a gold edge connector, on a table at competition"
     caption: "A daughter board for the modular stack"
-  - image: ./diagram-upper-rocket.png
+  - image: ./media/diagram-upper-rocket.png
     alt: "Systems diagram of the upper rocket: camera bay, avionics board stack on a CAN bus, battery packs and upper plumbing sensors"
     caption: "Upper rocket systems diagram"
-  - image: ./diagram-condensed.png
+  - image: ./media/diagram-condensed.png
     alt: "Condensed avionics systems diagram showing camera bay, avionics bay and upper plumbing"
     caption: "Condensed avionics architecture"
-  - image: ./diagram-rocket-gse.png
+  - image: ./media/diagram-rocket-gse.png
     alt: "Diagram of the rocket to ground systems interface over the umbilical and radio"
     caption: "Rocket to ground systems interface"
-  - image: ./state-machine.png
+  - image: ./media/state-machine.png
     alt: "Rocket state machine diagram from pre-launch through ignition, launch, recovery and abort"
     caption: "Rocket state machine"
-  - image: ./av-bay-render.png
+  - image: ./media/av-bay-render.png
     alt: "CAD render of the avionics bay with boards mounted between rails, front and back views"
     caption: "Avionics bay CAD"
-  - image: ./pcb-layout.jpg
+  - image: ./media/pcb-layout.jpg
     alt: "PCB layout of a small sensor board on screen"
     caption: "PCB layout"
-  - image: ./pcb-panel.jpg
+  - image: ./media/pcb-panel.jpg
     alt: "Bare panel of green and blue avionics PCBs taped to a table"
     caption: "Fresh boards from fab"
-  - image: ./pmb-closeup.jpg
+  - image: ./media/pmb-closeup.jpg
     alt: "Close-up of the blue power management board"
     caption: "Power management board"
-  - image: ./mcu-closeup.jpg
+  - image: ./media/mcu-closeup.jpg
     alt: "Close-up of a white avionics board with an STM32 microcontroller and CAN lines"
     caption: "Flight board microcontroller"
-  - image: ./sensor-board.jpg
+  - image: ./media/sensor-board.jpg
     alt: "Small assembled green sensor PCB"
     caption: "Assembled sensor board"
-  - image: ./pcb-blue.png
+  - image: ./media/pcb-blue.png
     alt: "Blue power management printed circuit board"
     caption: "Ouroboros power management board"
-  - image: ./pcb-red.png
+  - image: ./media/pcb-red.png
     alt: "Red avionics printed circuit board"
     caption: "Ouroboros avionics board"
-  - image: ./bench-testing.jpg
+  - image: ./media/bench-testing.jpg
     alt: "Inspecting a PCB under a digital microscope"
     caption: "Rework under the microscope"
-  - image: ./probing-ring-board.jpg
+  - image: ./media/probing-ring-board.jpg
     alt: "Probing a curved ring-shaped PCB with a multimeter"
     caption: "Continuity checks"
-  - image: ./ground-system-testing.jpg
+  - image: ./media/ground-system-testing.jpg
     alt: "Lab bench with the ground system enclosure, a laptop and test electronics set up for testing"
     caption: "Ground system testing"
-  - image: ./pmb-testing.jpg
+  - image: ./media/pmb-testing.jpg
     alt: "Power management board under test on a lab bench with a laptop, power supply and oscilloscope"
     caption: "Power management board testing"
-  - image: ./motherboard-fcb-testing.jpg
+  - image: ./media/motherboard-fcb-testing.jpg
     alt: "Flight control board plugged into the motherboard on a lab table, wired to test leads"
     caption: "Initial motherboard and flight control board testing"
-  - image: ./backplane-bringup.jpg
+  - image: ./media/backplane-bringup.jpg
     alt: "Daughter boards plugged into the backplane during bring-up, lit by status LEDs"
     caption: "Backplane bring-up"
-  - image: ./board-stack.jpg
+  - image: ./media/board-stack.jpg
     alt: "Stack of avionics circuit boards in a 3D-printed frame"
     caption: "Early stack prototype"
-  - image: ./stack-chassis.jpg
+  - image: ./media/stack-chassis.jpg
     alt: "Avionics boards installed in a metal chassis"
     caption: "Stack in its chassis"
-  - image: ./stack-gold.jpg
+  - image: ./media/stack-gold.jpg
     alt: "Gold anodised modular avionics stack with power board in the base"
     caption: "Modular avionics stack"
-  - image: ./stack-wired.jpg
+  - image: ./media/stack-wired.jpg
     alt: "Assembled and wired avionics stack with radio module mounted on the side"
     caption: "Stack wired up"
-  - image: ./integration-bench.jpg
+  - image: ./media/integration-bench.jpg
     alt: "Avionics boards and harnesses laid out on a table for integration testing"
     caption: "Integration testing"
-  - image: ./stack-plumbing-integration.jpg
+  - image: ./media/stack-plumbing-integration.jpg
     alt: "Avionics stack connected to the upper plumbing on a table"
     caption: "Integration with the plumbing"
-  - image: ./stack-competition.jpg
+  - image: ./media/stack-competition.jpg
     alt: "Avionics stack being checked at competition next to the rocket"
     caption: "Final checks at competition"
-  - image: ./battery-pack-render.png
+  - image: ./media/battery-pack-render.png
     alt: "CAD render of an enclosed battery pack with its BMS board"
     caption: "Battery pack CAD"
-  - image: ./battery-packs.jpg
+  - image: ./media/battery-packs.jpg
     alt: "3D-printed battery pack prototypes holding cylindrical cells"
     caption: "Battery pack prototypes"
-  - image: ./battery-pack-test.jpg
+  - image: ./media/battery-pack-test.jpg
     alt: "Measuring a battery pack voltage with a multimeter"
     caption: "Battery pack testing"
-  - image: ./plumbing-bay-board.jpg
+  - image: ./media/plumbing-bay-board.jpg
     alt: "Plumbing bay board installed inside a rocket bulkhead"
     caption: "Plumbing bay board"
-  - image: ./fill-system-board.jpg
+  - image: ./media/fill-system-board.jpg
     alt: "Fill system board mounted inside the rocket control unit enclosure"
     caption: "Fill system board"
-  - image: ./rocket-control-unit.jpg
+  - image: ./media/rocket-control-unit.jpg
     alt: "Open rocket control unit enclosure lit with blue LEDs"
     caption: "Rocket control unit"
-  - image: ./ground-gui.jpg
+  - image: ./media/ground-gui.jpg
     alt: "Ground station GUI showing the fill system, valves and sensor readouts"
     caption: "Ground station GUI"
 links:
@@ -122,7 +122,10 @@ links:
 documents:
   - title: Avionics Technical Baseline
     file: documents/soar/avionics-technical-baseline.pdf
-    description: "The baseline we wrote for the new modular avionics, covering the CAN bus board stack, power, battery packs, software and ground systems."
+    description: "The baseline I wrote for the new modular avionics, covering the CAN bus board stack, power, battery packs, software and ground systems."
+  - title: SAC 2025 Podium Presentation
+    file: documents/soar/sac-2025-podium-prez.pdf
+    description: "In amateur rocketry most teams use simple bare metal software systems often due to their much simpler systems. With hybrid rockets we have to deal with an increased level of control, often with systems that are safety critical. This competition presentation goes over the key features and design of our software that ensure safe, time critical operation."
 ---
 
 <!-- ## Overview

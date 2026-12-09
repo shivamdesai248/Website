@@ -2,18 +2,18 @@ import type { ReelItem } from '../components/Reel.astro';
 
 // Reel photos (example: AstroPulse and SOAR reuse photos from their experience pages;
 // new photos can go in src/assets/resume/).
-import apCloseup from '../content/experience/astropulse/astropulse-thruster-closeup.jpg';
-import apTestStand from '../content/experience/astropulse/test-stand-render.png';
-import apVacuum from '../content/experience/astropulse/vacuum-test.jpg';
-import apGauss from '../content/experience/astropulse/gauss-meter.jpg';
-import apBooth from '../content/experience/astropulse/team-booth.jpg';
-import soarBoards from '../content/experience/soar/embedded/board-stack.jpg';
-import soarPcb from '../content/experience/soar/embedded/pcb-blue.png';
-import soarBench from '../content/experience/soar/embedded/bench-testing.jpg';
-import soarBay from '../content/experience/soar/mechanical/avionics-bay-in-hand.jpg';
-import soarFea from '../content/experience/soar/mechanical/fea-result.png';
-import soarRws from '../content/experience/soar/mechanical/rws-render.png';
-import soarBattery from '../content/experience/soar/mechanical/battery-pack.png';
+import apCloseup from '../content/experience/astropulse/media/astropulse-thruster-closeup.jpg';
+import apTestStand from '../content/experience/astropulse/media/test-stand-render.png';
+import apVacuum from '../content/experience/astropulse/media/vacuum-test.jpg';
+import apGauss from '../content/experience/astropulse/media/gauss-meter.jpg';
+import apBooth from '../content/experience/astropulse/media/team-booth.jpg';
+import soarBoards from '../content/experience/soar/embedded/media/board-stack.jpg';
+import soarPcb from '../content/experience/soar/embedded/media/pcb-blue.png';
+import soarBench from '../content/experience/soar/embedded/media/bench-testing.jpg';
+import soarBay from '../content/experience/soar/mechanical/media/avionics-bay-in-hand.jpg';
+import soarFea from '../content/experience/soar/mechanical/media/fea-result.png';
+import soarRws from '../content/experience/soar/mechanical/media/rws-render.png';
+import soarBattery from '../content/experience/soar/mechanical/media/battery-pack.png';
 
 /**
  * Single source for the resume page, the home page skills section and the

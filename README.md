@@ -22,6 +22,7 @@ npm run check:flags  # builds with all optional features on and off
 - Blog posts: `src/content/blog/<slug>/index.md` — see `docs/blog-post-template.md`
 - Design gallery: `src/content/design/*.md`
 - Embedded C++ notes: `src/content/cpp/index.md` and `src/content/cpp/<topic>/index.md`
+- Images and other media for a write-up go in a `media/` folder beside its `index.md` (e.g. `src/content/experience/soar/embedded/media/`) and are referenced as `./media/<file>`. `node scripts/move-media.mjs --apply` moves any stray ones there and fixes the paths
 
 Working on the site with Claude Code? Start with `CLAUDE.md`, then `docs/PROGRESS.md`.
 

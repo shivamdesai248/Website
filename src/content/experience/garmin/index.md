@@ -6,16 +6,16 @@ period: May 2024 – Present
 summary: Firmware for wearables and sensors, from heart rate monitors and test frameworks as an intern to low level board bring up on the Sensor Core platform team.
 order: 2
 tags: [C++, Embedded protocols, Low level hardware bring-up, SPI / I²C / UART, GoogleTest]
-cover: ./garmin-devices.jpg
+cover: ./media/garmin-devices.jpg
 coverOnPage: false  # source photos are small; card only
 coverAlt: A Garmin HRM 600 heart-rate strap and the optical sensor on the back of a fēnix 7 Pro watch
 # Product shots side by side at the top of the page
 heroStrip:
-  - image: ./hero-pedals.jpg
+  - image: ./media/hero-pedals.jpg
     alt: Garmin Rally XC 210 dual-sensing power meter pedals
-  - image: ./hero-hrm600.jpg
+  - image: ./media/hero-hrm600.jpg
     alt: Garmin HRM 600 heart rate monitor strap
-  - image: ./hero-venu4.jpg
+  - image: ./media/hero-venu4.jpg
     alt: The back of a Garmin Venu 4 watch with its optical heart rate sensor lit green
 stats:
   - { value: C++, label: Primary language }

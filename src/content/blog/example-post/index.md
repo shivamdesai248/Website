@@ -8,7 +8,7 @@ date: 2026-11-14
 # updated: 2026-11-20        # shows "Updated …" under the date
 tags: [reference]
 experience: astropulse       # links the post to /experience/astropulse (astropulse | soar | garmin)
-cover: ./cover.jpg           # image in this post's folder; used on the post and on cards
+cover: ./media/cover.jpg           # image in this post's folder; used on the post and on cards
 coverAlt: "Cutaway render of the AstroPulse Hall Effect Thruster"
 
 # Documents section at the end of the post (PDFs open in a new tab, .pptx downloads).
@@ -46,21 +46,21 @@ Normal text, **bold**, *italic*, `inline code`, and [links](https://www.linkedin
 The text in quotes becomes the caption under the image. Images live next to
 this file and are resized and compressed automatically.
 
-![Cutaway of the thruster](./cover.jpg "AstroPulse thruster cutaway, rendered for the capstone fair poster")
+![Cutaway of the thruster](./media/cover.jpg "AstroPulse thruster cutaway, rendered for the capstone fair poster")
 
 ### Smaller image
 
 End the caption with `{width=…}` to shrink an image and centre it. Use a
 percentage of the text column or a pixel width. Phones always show full width.
 
-![Cutaway of the thruster](./cover.jpg "Same image at half width {width=50%}")
+![Cutaway of the thruster](./media/cover.jpg "Same image at half width {width=50%}")
 
 ### Images side by side
 
 Put two or three images on **one line**, separated by a space. They become one
 row of equal tiles, good for tall phone photos. The captions are joined with " · ".
 
-![Nose cone decals](../aegis-livery/decals-nose.jpg "Nose cone") ![AEGIS wordmark decal](../aegis-livery/decals-wordmark.jpg "Wordmark")
+![Nose cone decals](../aegis-livery/media/decals-nose.jpg "Nose cone") ![AEGIS wordmark decal](../aegis-livery/media/decals-wordmark.jpg "Wordmark")
 
 ## Video
 

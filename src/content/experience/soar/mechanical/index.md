@@ -3,7 +3,7 @@ title: Mechanical engineering
 summary: Avionics bays, the Rocket Weigh System and flight battery packs, designed in SolidWorks, checked with FEA and built with additive manufacturing, waterjet and laser cutting.
 order: 2
 tags: [SolidWorks, ANSYS Mechanical, DfAM, FEA, Manufacturing]
-cover: ./cover-fea.png
+cover: ./media/cover-fea.png
 coverAlt: FEA stress plot of an avionics bay frame, coloured from blue (low stress) to red (high stress)
 coverFit: contain
 coverOnPage: false  # card image only
@@ -13,100 +13,100 @@ stats:
   - { value: '4', label: Years }
   - { value: '3', label: Rockets }
 gallery:
-  - image: ./avionics-bay-in-hand.jpg
+  - image: ./media/avionics-bay-in-hand.jpg
     alt: "Shivam holding a finished avionics bay"
     caption: "A finished avionics bay"
-  - image: ./ouroboros-bay-assembly.jpg
+  - image: ./media/ouroboros-bay-assembly.jpg
     alt: "Ouroboros avionics bay on a table with its battery holders beside it"
     caption: "Ouroboros avionics bay"
-  - image: ./ouroboros-bay-wired.jpg
+  - image: ./media/ouroboros-bay-wired.jpg
     alt: "Ouroboros avionics bay with electronics mounted on 3D-printed brackets"
     caption: "Bay with electronics mounted"
-  - image: ./ouroboros-bay-integration.jpg
+  - image: ./media/ouroboros-bay-integration.jpg
     alt: "Ouroboros avionics bay on a lab bench during integration"
     caption: "Integration on the bench"
-  - image: ./ouroboros-bay-final.jpg
+  - image: ./media/ouroboros-bay-final.jpg
     alt: "Completed Ouroboros avionics bay standing on its bulkhead ring"
     caption: "Ouroboros bay, completed"
-  - image: ../soar-avionics-bay-back.png
+  - image: ../media/soar-avionics-bay-back.png
     alt: "Rear view render of the avionics bay"
     caption: "Avionics bay, rear view"
-  - image: ./avionics-bay-cad.png
+  - image: ./media/avionics-bay-cad.png
     alt: "CAD render of an avionics bay"
     caption: "Avionics bay CAD"
-  - image: ./design-review.jpg
+  - image: ./media/design-review.jpg
     alt: "A laptop showing avionics bay CAD in a video call, with a tablet of review notes beside it, late at night"
     caption: "Design review at 1am"
-  - image: ./hydrotest.jpg
+  - image: ./media/hydrotest.jpg
     alt: "Solenoid valves and a pressure line plumbed into a cross fitting on the floor during a propulsion hydrotest"
     caption: "Propulsion hydrotesting"
-  - image: ./fea-setup.png
+  - image: ./media/fea-setup.png
     alt: "FEA load setup on an avionics bay frame"
     caption: "FEA load setup"
-  - image: ./fea-result.png
+  - image: ./media/fea-result.png
     alt: "FEA stress results on an avionics bay frame"
     caption: "FEA results"
-  - image: ./fea-bay.png
+  - image: ./media/fea-bay.png
     alt: "Finite element analysis of the avionics bay structure"
     caption: "FEA of the avionics bay structure"
-  - image: ./am-bays-printed.jpg
+  - image: ./media/am-bays-printed.jpg
     alt: "Two metal additively manufactured avionics bay sections"
     caption: "Metal printed bay sections"
-  - image: ./am-bay-detail.jpg
+  - image: ./media/am-bay-detail.jpg
     alt: "Close-up of a metal printed avionics bay section showing the board slots"
     caption: "Board slots in the printed frame"
-  - image: ./am-stack-assembled.jpg
+  - image: ./media/am-stack-assembled.jpg
     alt: "Gold metal printed avionics bay sections stacked on a printed base"
     caption: "Modular bay assembled"
-  - image: ./old-vs-new-bay.jpg
+  - image: ./media/old-vs-new-bay.jpg
     alt: "New modular avionics bay next to the older Ouroboros bay"
     caption: "New bay next to the Ouroboros bay"
-  - image: ./am-stack-populated.jpg
+  - image: ./media/am-stack-populated.jpg
     alt: "Modular avionics bay populated with boards and a printed camera mount on top"
     caption: "Bay populated with boards"
-  - image: ./am-stack-harnessed.jpg
+  - image: ./media/am-stack-harnessed.jpg
     alt: "Modular avionics bay with harnesses routed and camera mount fitted"
     caption: "Harnesses routed"
-  - image: ./am-stack-integration.jpg
+  - image: ./media/am-stack-integration.jpg
     alt: "Modular avionics bay mounted on the plumbing during rocket integration"
     caption: "Integration into the rocket"
-  - image: ./battery-pack-v1.jpg
+  - image: ./media/battery-pack-v1.jpg
     alt: "Early 3D-printed battery pack holding green cylindrical cells"
     caption: "Battery pack, early prototype"
-  - image: ./battery-pack-v2.jpg
+  - image: ./media/battery-pack-v2.jpg
     alt: "Purple 3D-printed battery pack with brass standoffs"
     caption: "Battery pack iteration"
-  - image: ./battery-pack-v3.jpg
+  - image: ./media/battery-pack-v3.jpg
     alt: "Orange 3D-printed battery pack holding red cells"
     caption: "Battery pack iteration"
-  - image: ./battery-pack.png
+  - image: ./media/battery-pack.png
     alt: "Lithium-ion cells wrapped and mounted in a 3D-printed holder"
     caption: "Flight battery pack"
-  - image: ./battery-holder.jpg
+  - image: ./media/battery-holder.jpg
     alt: "Blue 3D-printed battery holder for the Ouroboros bay"
     caption: "Battery holder"
-  - image: ./altimeter-battery-mounts.jpg
+  - image: ./media/altimeter-battery-mounts.jpg
     alt: "Printed mounts holding altimeters and their 9 V batteries"
     caption: "Altimeter battery mounts"
-  - image: ./rws-render.png
+  - image: ./media/rws-render.png
     alt: "Render of the Rocket Weigh System"
     caption: "Rocket Weigh System"
-  - image: ./rws-on-trailer.jpg
+  - image: ./media/rws-on-trailer.jpg
     alt: "Rocket Weigh System load cell assembly mounted on the launch trailer rail"
     caption: "Weigh system on the trailer"
-  - image: ./rws-installed.jpg
+  - image: ./media/rws-installed.jpg
     alt: "Rocket Weigh System installed along the launch rail"
     caption: "Installed on the launch rail"
-  - image: ./rws-v2-cad.png
+  - image: ./media/rws-v2-cad.png
     alt: "CAD of the second Rocket Weigh System on the launch rail"
     caption: "Weigh system redesign CAD"
-  - image: ./rws-v2-cad-detail.png
+  - image: ./media/rws-v2-cad-detail.png
     alt: "CAD detail of the weigh system load cell carriage"
     caption: "Load cell carriage CAD"
-  - image: ./rws-v2.jpg
+  - image: ./media/rws-v2.jpg
     alt: "Second Rocket Weigh System mounted on the launch trailer"
     caption: "Redesigned weigh system"
-  - image: ./rws-v2-in-hand.jpg
+  - image: ./media/rws-v2-in-hand.jpg
     alt: "Shivam holding the redesigned Rocket Weigh System"
     caption: "Redesigned weigh system, finished"
 ---

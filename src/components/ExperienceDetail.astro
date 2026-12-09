@@ -4,13 +4,14 @@
  * e.g. /experience/soar/embedded). The Markdown body goes in the default slot.
  */
 import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
+import type { ImageMetadata, MarkdownHeading } from 'astro';
 import type { CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PostCard from './PostCard.astro';
 import PhotoTitle from './PhotoTitle.astro';
 import Gallery, { type GalleryItem } from './Gallery.astro';
 import Documents, { type DocItem } from './Documents.astro';
+
 
 interface Props {
   backHref: string;
@@ -20,6 +21,8 @@ interface Props {
   summary: string;
   role?: string;
   tags?: string[];
+  /** Headings from render(); h2s become the "On this page" list in the left column (like blog posts). */
+  headings?: MarkdownHeading[];
   stats?: { value: string; label: string }[];
   cover?: ImageMetadata;
   coverAlt?: string;
@@ -45,6 +48,7 @@ const {
   summary,
   role,
   tags = [],
+  headings = [],
   stats = [],
   cover,
   coverAlt = '',
@@ -59,6 +63,15 @@ const {
   heroPosition = '50% 50%',
   heroStrip = [],
 } = Astro.props;
+
+// "On this page": the write-up's h2s, then the sections below it (gallery, documents, code).
+const toc = [
+  ...headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: h.text })),
+  ...(gallery.length > 0 ? [{ slug: 'gallery-title', text: 'Gallery' }] : []),
+  ...(documents.length > 0 ? [{ slug: 'documents-title', text: 'Documents' }] : []),
+  ...(links.length > 0 ? [{ slug: 'code-title', text: 'Code' }] : []),
+];
+const showToc = headings.filter((h) => h.depth === 2).length > 1;
 ---
 <Base title={title} description={summary}>
   <article>
@@ -120,7 +133,17 @@ const {
     }
 
     <div class="container body">
-      <div class="tags">{tags.map((t) => <span class="tag">{t}</span>)}</div>
+      <aside class="side" aria-label={showToc ? "On this page" : "Skills"}>
+        {tags.length > 0 && <div class="tags">{tags.map((t) => <span class="tag">{t}</span>)}</div>}
+        {
+          showToc && (
+            <nav class="toc">
+              <p class="h-side">On this page</p>
+              <ul>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+            </nav>
+          )
+        }
+      </aside>
       <div class="prose">
         <slot />
       </div>
@@ -355,14 +378,35 @@ const {
   .stats-wrap + .body {
     padding-top: 0;
   }
+  .side {
+    position: sticky;
+    top: var(--sticky-top);
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
   .tags {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     align-content: flex-start;
-    position: sticky;
-    top: var(--sticky-top);
-    align-self: start;
+  }
+  .toc ul {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    border-left: 1px solid var(--line);
+  }
+  .toc li a {
+    display: block;
+    padding: 6px 0 6px 14px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14.5px;
+  }
+  .toc li a:hover {
+    color: var(--fg);
   }
   .body .prose > :global(:first-child) {
     margin-top: 0;
@@ -371,8 +415,11 @@ const {
     .body {
       grid-template-columns: minmax(0, 1fr);
     }
-    .tags {
+    .side {
       position: static;
+    }
+    .toc {
+      display: none;
     }
   }
 

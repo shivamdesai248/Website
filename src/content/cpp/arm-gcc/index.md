@@ -6,7 +6,7 @@ tags: [Toolchain, GCC, Cortex-M]
 # Also list this topic on the Blog page (needs a date). blogCover is the card image there.
 # blog: true
 # date: 2026-11-25
-# blogCover: ./cover.jpg
+# blogCover: ./media/cover.jpg
 # blogCoverAlt: Cutaway render of the AstroPulse Hall effect thruster
 ---
 

@@ -6,8 +6,9 @@ The working example is `src/content/blog/example-post/index.md`. Copy that folde
 src/content/blog/
   my-new-post/          ← folder name becomes the URL: /blog/my-new-post
     index.md            ← the post (or index.mdx to use components)
-    cover.jpg
-    figure-1.png
+    media/              ← all images (and other media) for the post
+      cover.jpg
+      figure-1.png
 ```
 
 ## Header (frontmatter)
@@ -22,7 +23,7 @@ Checked on every build. A missing or wrong field stops the build with an error i
 | `updated` | no | `YYYY-MM-DD` | Shows "Updated …" |
 | `tags` | no | list | Shown as small tags |
 | `experience` | no | `astropulse` / `soar` / `garmin` | Links the post to that experience page; the experience page lists it under related posts |
-| `cover` | no | `./image.jpg` | Shown at the top of the post and on cards |
+| `cover` | no | `./media/image.jpg` | Shown at the top of the post and on cards |
 | `coverAlt` | with `cover` | text | Image description for accessibility |
 | `documents` | no | list | Optional Documents section after the post. Each item: `title`, `file` (path inside `public/`, e.g. `documents/my-post/slides.pdf`), optional `description`. PDFs open in a new tab, `.pptx` downloads |
 | `draft` | no | `true` / `false` | `true` = never built, even when the blog is on |
@@ -30,8 +31,8 @@ Checked on every build. A missing or wrong field stops the build with an error i
 ## Body
 
 - Standard Markdown: headings, bold/italic, links, lists, quotes, tables
-- Image with caption: `![alt text](./image.png "Caption")`
-- Image size: end the caption with `{width=50%}` (or a pixel width like `{width=480px}`) to shrink an image or video and centre it: `![alt](./tall.png "Caption {width=50%}")`. Use it for tall or low-resolution images. Phones always show full width
+- Image with caption: `![alt text](./media/image.png "Caption")`
+- Image size: end the caption with `{width=50%}` (or a pixel width like `{width=480px}`) to shrink an image or video and centre it: `![alt](./media/tall.png "Caption {width=50%}")`. Use it for tall or low-resolution images. Phones always show full width
 - Images side by side: put 2 or 3 images on **one line** (separated by a space). They become one row of equal tiles (portrait 3:4 crop) with their captions joined by " · "
 - Code: fenced blocks with a language, optional `title="file.cpp"`; copy button added automatically
 - Callouts: `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]`, `> [!CAUTION]`

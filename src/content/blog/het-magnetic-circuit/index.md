@@ -4,7 +4,7 @@ description: "How we shaped a radial magnetic field with a steel core and samari
 date: 2026-11-14
 tags: [propulsion, magnetics, ANSYS Maxwell]
 experience: astropulse
-cover: ./cover.jpg
+cover: ./media/cover.jpg
 coverAlt: "Render of the AstroPulse magnetic core with its ring of permanent magnets, shown whole and in cross-section"
 draft: false
 ---
@@ -61,17 +61,17 @@ For the magnets, temperature ruled out neodymium. Measurements on existing Hall 
 
 Before committing to magnet layouts, we checked that the basic core shape could do the job. The concept is an outer and inner steel pole with the discharge channel between them. Comparable, though not identical, geometries have been used in earlier research.
 
-![Concept core geometry, isometric and cross-section](./concept-core.jpg "The concept core: an isometric view (left) and a cross-section (right)")
+![Concept core geometry, isometric and cross-section](./media/concept-core.jpg "The concept core: an isometric view (left) and a cross-section (right)")
 
 A magnetostatic study in Maxwell showed the radial field peaking at the exit plane and dropping off towards the anode, which is exactly the shape we needed.
 
-![Simulated radial field along the axis of the concept core](./concept-validation.png "Concept core: radial field along the thruster axis. MX1 marks the anode and MX2 the exit plane.")
+![Simulated radial field along the axis of the concept core](./media/concept-validation.png "Concept core: radial field along the thruster axis. MX1 marks the anode and MX2 the exit plane.")
 
 From there it was many rounds of magnet size, position and count. The two main families were one large ring magnet, or many small bar magnets arranged in a ring.
 
-![A single ring magnet compared with a ring of small bar magnets](./ring-vs-bar-magnets.jpg "The two families we compared: a single ring magnet (left) and a ring of small bar magnets (right)")
+![A single ring magnet compared with a ring of small bar magnets](./media/ring-vs-bar-magnets.jpg "The two families we compared: a single ring magnet (left) and a ring of small bar magnets (right)")
 
-![Cross-section of the ring magnet concept in a scaled thruster](./ring-magnet-cross-section.jpg "Cross-section of the ring magnet concept")
+![Cross-section of the ring magnet concept in a scaled thruster](./media/ring-magnet-cross-section.jpg "Cross-section of the ring magnet concept")
 
 Rejected designs failed in one of two ways:
 
@@ -80,11 +80,11 @@ Rejected designs failed in one of two ways:
 
 The final design uses **19 square ¼ in × ¼ in samarium cobalt magnets**, spaced evenly in a circle around the core. It produced a simulated peak of about **338 G**. Adding more magnets pushed it well past 353 G, so this was the right balance.
 
-![Radial field strength along the channel at several positions](./field-at-axial-positions.png "Final design: radial magnetic field strength along different axial positions")
+![Radial field strength along the channel at several positions](./media/field-at-axial-positions.png "Final design: radial magnetic field strength along different axial positions")
 
-![Vector plot of magnetic field lines inside the core cross-section](./field-vectors.jpg "Field vectors in the core cross-section: radial across the channel at the exit plane")
+![Vector plot of magnetic field lines inside the core cross-section](./media/field-vectors.jpg "Field vectors in the core cross-section: radial across the channel at the exit plane")
 
-![Top view of the field strength across the thruster face](./field-top-view.jpg "Final design: field strength across the thruster face, seen from above")
+![Top view of the field strength across the thruster face](./media/field-top-view.jpg "Final design: field strength across the thruster face, seen from above")
 
 ### Magnetic shielding
 
@@ -94,21 +94,21 @@ Flux that leaks out of the core can show up at the bottom of the channel, where 
 
 The magnet housing disk holds the magnets in position. Early on we didn't know how sensitive the field was to magnet placement, so we had the disk made by EDM, a precise and expensive process. We also tested a waterjet-cut version, and it performed about the same. The lesson: magnet placement didn't need to be nearly that precise. It was a useful result for keeping the thruster cheap to build.
 
-![Ring-shaped magnet housing disk with pockets for the magnets](./magnet-housing.jpg "Magnet housing disk")
+![Ring-shaped magnet housing disk with pockets for the magnets](./media/magnet-housing.jpg "Magnet housing disk")
 
 We had also worried that the core parts would need surface grinding to get good contact with the magnets. In practice, light sanding, or no finishing at all, was enough.
 
-![The assembled steel magnetic core on a bench](./assembled-core.jpg "The assembled magnetic circuit")
+![The assembled steel magnetic core on a bench](./media/assembled-core.jpg "The assembled magnetic circuit")
 
 ## Measuring the field
 
 To check the design, we mounted the thruster on a milling machine table and lowered a gauss meter probe into the discharge channel. The mill's handwheels gave precise, repeatable probe positions along the channel.
 
-![Gauss meter probe in the thruster channel, mounted on a milling machine](./gauss-meter-on-mill.jpg "Using the mill as a positioning stage for the gauss meter probe")
+![Gauss meter probe in the thruster channel, mounted on a milling machine](./media/gauss-meter-on-mill.jpg "Using the mill as a positioning stage for the gauss meter probe")
 
 The measured peak was **335.2 G**, against a simulated **338.8 G**: about a 1% difference. The shape of the curve matched too, with the peak sitting right around the exit plane.
 
-![Simulated and measured field strength along the thruster channel](./simulated-vs-measured.png "Simulated (black) and measured (green) field strength along the channel")
+![Simulated and measured field strength along the thruster channel](./media/simulated-vs-measured.png "Simulated (black) and measured (green) field strength along the channel")
 
 > [!TIP]
 > If you need to map a field along an axis and don't have a motion stage, a manual mill is a surprisingly good one. Its handwheels give you repeatable positions to a few hundredths of a millimetre.

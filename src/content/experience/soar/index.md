@@ -7,45 +7,45 @@ summary: Flight software, avionics integration and mechanical design for Ourobor
 order: 1
 tags: [C++, FreeRTOS, SolidWorks, Avionics, ANSYS, DfAM]
 # Card image on the home page
-cover: ./soar-launch.jpg
+cover: ./media/soar-launch.jpg
 coverAlt: A SOAR hybrid rocket lifting off the launch rail in a cloud of dust
 coverFit: cover
 # Team photo shown first on this page
-heroPhoto: ./soar-spaceport-win.jpg
+heroPhoto: ./media/soar-spaceport-win.jpg
 heroAlt: The SOAR team celebrating with the trophy after their win at the Spaceport America Cup
 heroPosition: 50% 12%
 # Team and launch photos, shown under the track cards (click to enlarge)
 gallery:
-  - image: ./team-launch-rail.jpg
+  - image: ./media/team-launch-rail.jpg
     alt: The SOAR team standing in front of the rocket on the launch rail in the desert
-  - image: ./launch-liftoff.jpg
+  - image: ./media/launch-liftoff.jpg
     alt: A SOAR hybrid rocket lifting off the launch tower in a cloud of dust, with the Canadian flag tent nearby
-  - image: ./team-indoor-rocket.jpg
+  - image: ./media/team-indoor-rocket.jpg
     alt: The SOAR team gathered indoors, holding a rocket above their heads
-  - image: ./team-full-rocket.jpg
+  - image: ./media/team-full-rocket.jpg
     alt: The whole SOAR team holding the Ouroboros rocket outdoors
   - video: /videos/soar/launch-tower-close.mp4
     alt: Close-up of a SOAR rocket igniting and leaving the launch tower in a burst of flame and dust
     aspect: 406/720
-  - image: ./team-stage-flags.jpg
+  - image: ./media/team-stage-flags.jpg
     alt: The SOAR team on stage behind Canadian and Alberta flags
-  - image: ./team-ouroboros-hold.jpg
+  - image: ./media/team-ouroboros-hold.jpg
     alt: SOAR members lined up holding the Ouroboros rocket
-  - image: ./launch-clearing-tower.jpg
+  - image: ./media/launch-clearing-tower.jpg
     alt: A SOAR rocket clearing the launch tower on a bright flame above a cloud of dust
-  - image: ./team-aegis-selfie.jpg
+  - image: ./media/team-aegis-selfie.jpg
     alt: SOAR members posing with the Aegis rocket, shot from below
   - video: /videos/soar/static-fire-gopro.mp4
     alt: GoPro view from inside the test bay as the Aegis hybrid motor lights and burns during a static fire
     aspect: 4/3
-  - image: ./team-mission-control.jpg
+  - image: ./media/team-mission-control.jpg
     alt: SOAR members at the launch control tent watching the screens
-  - image: ./launch-ascent.jpg
+  - image: ./media/launch-ascent.jpg
     alt: A SOAR rocket climbing straight up on a long flame against a cloudy sky
   - video: /videos/soar/static-fire.mp4
     alt: A static fire of a SOAR hybrid rocket motor on the test stand, a long flame blasting out of the test bay
     aspect: 4/3
-  - image: ./team-rail-film.jpg
+  - image: ./media/team-rail-film.jpg
     alt: SOAR members working beside the rocket on the launch rail, shot on film
   - video: /videos/soar/static-fire-drone.mp4
     alt: Drone view from above as the Aegis motor fires inside its test bay
@@ -53,14 +53,14 @@ gallery:
   - video: /videos/soar/launch-hillside.mp4
     alt: A SOAR rocket lifting off the tower in front of a dirt hill and climbing out of frame
     aspect: 480/852
-  - image: ./team-aegis-7.jpg
+  - image: ./media/team-aegis-7.jpg
     alt: Four SOAR members standing beside the Aegis rocket
   - video: /videos/soar/static-fire-thermal.mp4
     alt: Thermal camera view of an Aegis static fire, the plume glowing white-hot
     aspect: 4/3
-  - image: ./launch-sky.jpg
+  - image: ./media/launch-sky.jpg
     alt: A SOAR rocket climbing into a blue sky trailing white smoke
-  - image: ./team-aegis-8.jpg
+  - image: ./media/team-aegis-8.jpg
     alt: A close-up selfie of SOAR members next to the Aegis rocket
   - video: /videos/soar/static-fire-drone-2.mp4
     alt: Second drone view from above of an Aegis static fire, smoke drifting across the grass
