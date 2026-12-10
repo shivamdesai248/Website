@@ -8,7 +8,6 @@ coverAlt: FEA stress plot of an avionics bay frame, coloured from blue (low stre
 coverFit: contain
 coverOnPage: false  # card image only
 stats:
-  - { value: '3', label: Avionics bays }
   - { value:  Avionics Integration | SolidWorks CAD and Simulation | ANSYS, label: Design and analysis }
   - { value: '4', label: Years }
   - { value: '3', label: Rockets }
