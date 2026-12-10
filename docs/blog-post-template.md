@@ -34,6 +34,7 @@ Checked on every build. A missing or wrong field stops the build with an error i
 - Image with caption: `![alt text](./media/image.png "Caption")`
 - Image size: end the caption with `{width=50%}` (or a pixel width like `{width=480px}`) to shrink an image or video and centre it: `![alt](./media/tall.png "Caption {width=50%}")`. Use it for tall or low-resolution images. Phones always show full width
 - Images side by side: put 2 or 3 images on **one line** (separated by a space). They become one row of equal tiles (portrait 3:4 crop) with their captions joined by " · "
+- Before → after (how a design changed): put 2 or 3 images on one line with `→` (or `->`) between them: `![alt](./media/old.jpg "Ouroboros") → ![alt](./media/new.jpg "Aegis")`. They sit side by side (3:4 crop), each with its own caption, with a lime arrow badge between them; on phones they stack with a down arrow
 - Code: fenced blocks with a language, optional `title="file.cpp"`; copy button added automatically
 - Callouts: `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]`, `> [!CAUTION]`
 - Maths: `$inline$` and `$$ block $$` (KaTeX)

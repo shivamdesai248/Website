@@ -478,6 +478,49 @@ a {
   grid-column: 1 / -1;
   margin-top: -2px;
 }
+/* Images with → between them in Markdown: how a design changed (rehypeFigure). */
+.prose figure.media.evolve {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(10px, 2vw, 20px);
+}
+.prose figure.media.evolve-3 {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+}
+.prose figure.ev-item {
+  margin: 0;
+  align-self: start;
+}
+.prose figure.ev-item img {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+.prose .ev-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  /* Centre on the photos, not photo + caption. */
+  margin-bottom: 28px;
+}
+@media (max-width: 600px) {
+  .prose figure.media.evolve,
+  .prose figure.media.evolve-3 {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  .prose figure.ev-item {
+    width: 100%;
+  }
+  .prose .ev-arrow {
+    margin-bottom: 0;
+    transform: rotate(90deg);
+  }
+}
 .prose figcaption {
   margin-top: 10px;
   font-size: 14px;

@@ -1,6 +1,6 @@
 ---
 title: Mechanical engineering
-summary: Avionics bays, the Rocket Weigh System and flight battery packs, designed in SolidWorks, checked with FEA and built with additive manufacturing, waterjet and laser cutting.
+summary: Plumbing Bay, Avionics Bay and integration, Rocket Weigh System, flight battery packs, and other miscellaneous tasks designed in SolidWorks, checked with FEA and manufactured.
 order: 2
 tags: [SolidWorks, ANSYS Mechanical, DfAM, FEA, Manufacturing]
 cover: ./media/cover-fea.png
@@ -113,9 +113,22 @@ gallery:
 
 ## Overview
 
-Alongside the software, I led the mechanical design of how SOAR's avionics are integrated into the rocket: the structures that carry the electronics, the batteries that power them, and the ground equipment used to weigh the rocket.
+The team urgently needed someone to pick up the design and integration of the Avionics Bay for Ouroboros. Volunteering for this task marked the start of my journey and interest in mechanical engineering. Over the years I spent a lot of time doing CAD for all avionics integrations, plumbing bays, and other projects like the rocket weigh system. As I took upon more complex projects, I gained experience carrying out structural simulations in SolidWorks and Ansys. Finally, I gained experience manufacturing parts and drafting drawings for other machinists.
+
+I truly enjoyed this journey on SOAR, teaching myself these new concepts and being able to carry out projects end-to-end, using all disciplines from mechanical to software. I strive to continue learning mechanical engineering from the first principles and explore new areas such as fluids.
+
+## Avionics Integration
+
+
+## Sensors
+
+## Plumbing
+
+## Ana
 
 ## Avionics bays
+
+<!-- ![The Ouroboros avionics bay: electronics on 3D-printed brackets clamped to four clear acrylic rods above an aluminium ring](./media/ouroboros-bay-wired.jpg "Ouroboros: brackets on four acrylic rods {width=55%}") -->
 
 - Led the mechanical design of the avionics integration systems for **Ouroboros**, **Aegis** and **Athena**.
 - Designed the **Ouroboros avionics bay** in SolidWorks to fit the onboard electronics within radio-transparency and size constraints, and built it with laser cutting, waterjet cutting and FDM printing.
@@ -126,9 +139,11 @@ Alongside the software, I led the mechanical design of how SOAR's avionics are i
 
 - Redesigned the **Rocket Weigh System** for Ouroboros, and developed a new version for Aegis, to fix load-cell drift and improve measurement accuracy.
 
-## Power
+## Battery Packs
 
 - Designed **21700 and 18650 Li-ion flight battery packs** for Ouroboros and Aegis.
+
+## Plumbing Bay
 
 ## Reviews
 
