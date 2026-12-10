@@ -5,13 +5,15 @@ import { glob } from 'astro/loaders';
 /**
  * Gallery items: a photo (`image: ./file.jpg`) or a short looping clip
  * (`video: /videos/<folder>/<file>.mp4`, from public/; muted, plays on its own like a GIF).
- * `aspect` (e.g. "9/16") reserves the clip's space before it loads.
+ * `aspect` (e.g. "9/16") reserves the clip's space before it loads. On a photo, `aspect`
+ * (e.g. "3/4") makes the tile that shape and fits the whole photo inside it, so a very
+ * tall or wide render takes less room in the masonry.
  */
 const gallery = (image: SchemaContext['image']) =>
   z
     .array(
       z.union([
-        z.object({ image: image(), alt: z.string(), caption: z.string().optional() }),
+        z.object({ image: image(), alt: z.string(), caption: z.string().optional(), aspect: z.string().optional() }),
         z.object({ video: z.string(), alt: z.string(), caption: z.string().optional(), aspect: z.string().optional() }),
       ]),
     )

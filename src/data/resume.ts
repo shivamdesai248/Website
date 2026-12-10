@@ -88,7 +88,7 @@ export const roles: Role[] = [
         bullets: [
           'Led the mechanical design of avionics integration for the Ouroboros, Aegis and Athena hybrid rockets',
           'Designed the Ouroboros avionics bay in SolidWorks to fit the onboard electronics within tight size limits and radio-transparency requirements, and built it with laser cutting, waterjet cutting and FDM 3D printing',
-          'Designed a modular, metal additively manufactured avionics bay for Aegis using DfAM principles, packaging the avionics within the 6.65 in airframe while withstanding flight acceleration and vibration',
+          'Designed a modular, metal and polymer additively manufactured avionics bay for Aegis using DfAM principles, packaging the avionics within the 6.65 in airframe while withstanding flight acceleration and vibration',
           'Validated structures with hand calculations and FEA in ANSYS Mechanical and SolidWorks, checking loading, deflection and failure risk before manufacturing',
           'Redesigned the Rocket Weigh System for Ouroboros and built a new iteration for Aegis to resolve load-cell drift, giving accurate and repeatable rocket mass measurements',
           'Designed 21700 and 18650 Li-ion flight battery packs for Ouroboros and Aegis, sized for the avionics power budget and retained against flight loads',

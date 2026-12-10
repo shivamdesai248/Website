@@ -47,6 +47,8 @@ gallery:
     aspect: 4/3
   - image: ./media/team-rail-film.jpg
     alt: SOAR members working beside the rocket on the launch rail, shot on film
+  - image: ./media/team-rail-trailer-film.jpg
+    alt: Shivam in a safety vest smiling in front of the rocket loaded on the launch rail trailer, with a dirt hill behind, shot on film
   - video: /videos/soar/static-fire-drone.mp4
     alt: Drone view from above as the Aegis motor fires inside its test bay
     aspect: 4/3
