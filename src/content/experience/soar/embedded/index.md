@@ -154,7 +154,7 @@ This new architecture involved the connection of all system nodes (PCBs) in the 
 
 This was all complemented through my mechanical design talked about in the SOAR Mechanical design section.
 
-We were able to design, manufacture, test and launch this system for the Aegis hybrid rocket at the International Rocket Collegiate Competition 2026, but unfortunately the ground systems were not completed in time.
+We were able to design, manufacture, test and launch this system for the Aegis hybrid rocket at the International Rocket Engineering Competition 2026, but unfortunately the ground systems were not completed in time.
 
 ## Avionics and Propulsion Testing
 
@@ -170,7 +170,7 @@ I started on the avionics software team, writing RTOS drivers such as our implem
 
 ## Flight software
 
-I joined the team in the middle of a refactor. My team lead, Chris, was moving us from the previous, simpler bare-metal system to an RTOS built on FreeRTOS in C++. I went on to write a whole range of software, from sensor drivers to higher-level RTOS code.
+I joined the team in the middle of a refactor. My team lead, Chris, was moving us from the previous, simpler bare-metal system to an RTOS built on FreeRTOS in C++. I went on to write a range of software from RTOS timers to sensor drivers and higher level control features.
 
 I developed a thread-safe publish–subscribe messaging system to decouple our system modules, which made the architecture much more maintainable. I also worked on implementations of a hierarchical state machine, designed primarily to perform instantaneous, safety-critical state transitions.
 
@@ -190,7 +190,7 @@ The new architecture connects every node (PCB) in the avionics bay and the groun
 
 The mechanical side of this is covered in [Mechanical engineering page](/experience/soar/mechanical/).
 
-We designed, manufactured, tested and launched this system on the Aegis hybrid rocket at the International Rocket Collegiate Competition 2026, though the ground systems weren't finished in time.
+We designed, manufactured, tested and launched this system on the Aegis hybrid rocket at the International Rocket Engineering Competition 2026, though the ground systems weren't finished in time.
 
 ## Sensors
 

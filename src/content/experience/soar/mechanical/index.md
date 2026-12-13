@@ -95,8 +95,8 @@ gallery:
     alt: "Lithium-ion cells wrapped and mounted in a 3D-printed holder"
     caption: "Flight battery pack"
   - image: ./media/battery-holder.jpg
-    alt: "Blue 3D-printed battery holder for the Ouroboros bay"
-    caption: "Battery holder"
+    alt: "3D-printed Recovery Altimeter housing for Ouroboros"
+    caption: "Recovery Altimeter housing"
   - image: ./media/altimeter-battery-mounts.jpg
     alt: "Printed mounts holding altimeters and their 9 V batteries"
     caption: "Altimeter battery mounts"

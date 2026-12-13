@@ -81,7 +81,7 @@ After graduating, I joined the **Sensor Core Platform (SCP)** team full time. Ou
 
 As the software industry shifts toward mostly AI-written code, what does that mean for the embedded world? Garmin adopts new technology at a safer, slower pace. When I returned full time, my team wasn't using AI tools at all, though you could see them being used here and there across the company.
 
-AI isn't yet at a point where it can replace embedded engineering, since the problems involve both hardware and software variables. It can still be extremely useful for automating the necessary but tedious parts of the job: tasks that don't add to your learning, aren't difficult, follow a well-defined procedure and are easy to validate.
+AI isn't yet at a point where it can replace embedded engineering, since the problems involve both hardware and software variables. It can still be extremely useful for automating the necessary but tedious parts of the job, tasks that don't add to your learning, aren't difficult, follow a well defined procedure and are easy to validate.
 
 Over the past few months, I studied AI agents and how we could build them into our daily workflows to improve the experience for my team and our customers (other internal product teams). I developed agents, skills and instructions that:
 

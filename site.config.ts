@@ -71,7 +71,7 @@ export const site = {
    * Available: 'about', 'experience', 'design', 'blog', 'cpp', 'contact'.
    * Pages only appear when their feature is on.
    */
-  navExtra: ['cpp'] as NavItem[],
+  navExtra: ['cpp', 'contact'] as NavItem[],
 } as const;
 
 export type Site = typeof site;
