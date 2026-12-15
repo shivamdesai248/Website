@@ -7,13 +7,28 @@ import apTestStand from '../content/experience/astropulse/media/test-stand-rende
 import apVacuum from '../content/experience/astropulse/media/vacuum-test.jpg';
 import apGauss from '../content/experience/astropulse/media/gauss-meter.jpg';
 import apBooth from '../content/experience/astropulse/media/team-booth.jpg';
-import soarBoards from '../content/experience/soar/embedded/media/board-stack.jpg';
-import soarPcb from '../content/experience/soar/embedded/media/pcb-blue.png';
-import soarBench from '../content/experience/soar/embedded/media/bench-testing.jpg';
-import soarBay from '../content/experience/soar/mechanical/media/avionics-bay-in-hand.jpg';
-import soarFea from '../content/experience/soar/mechanical/media/fea-result.png';
-import soarRws from '../content/experience/soar/mechanical/media/rws-render.png';
-import soarBattery from '../content/experience/soar/mechanical/media/battery-pack.png';
+// SOAR avionics reel (from the embedded page)
+import avStackGold from '../content/experience/soar/embedded/media/stack-gold.jpg';
+import avDiagram from '../content/experience/soar/embedded/media/diagram-upper-rocket.png';
+import avStateMachine from '../content/experience/soar/embedded/media/state-machine.png';
+import avMotherboard from '../content/experience/soar/embedded/media/motherboard-fcb-testing.jpg';
+import avBackplane from '../content/experience/soar/embedded/media/backplane-bringup.jpg';
+import avMcu from '../content/experience/soar/embedded/media/mcu-closeup.jpg';
+import avPmb from '../content/experience/soar/embedded/media/pcb-blue.png';
+import avRework from '../content/experience/soar/embedded/media/bench-testing.jpg';
+import avPlumbingBoard from '../content/experience/soar/embedded/media/plumbing-bay-board.jpg';
+import avCompetition from '../content/experience/soar/embedded/media/stack-competition.jpg';
+// SOAR mechanical reel (from the mechanical page)
+import meBayCad from '../content/experience/soar/mechanical/media/am-bay-cad.png';
+import meBayPopulated from '../content/experience/soar/mechanical/media/am-stack-populated.jpg';
+import meBayIntegration from '../content/experience/soar/mechanical/media/am-stack-integration.jpg';
+import meBayAfterLaunch from '../content/experience/soar/mechanical/media/am-bay-after-launch.jpg';
+import meFea from '../content/experience/soar/mechanical/media/fea-result.png';
+import mePlumbing from '../content/experience/soar/mechanical/media/lower-plumbing-integrated.jpg';
+import meRws from '../content/experience/soar/mechanical/media/rws-v2-in-hand.jpg';
+import meBattery from '../content/experience/soar/mechanical/media/battery-pack.png';
+import meOuroborosBay from '../content/experience/soar/mechanical/media/ouroboros-bay-final.jpg';
+import meOldVsNew from '../content/experience/soar/mechanical/media/old-vs-new-bay.jpg';
 import imuBoard from '../content/experience/soar/embedded/media/sensor-board.jpg';
 import imuLayout from '../content/experience/soar/embedded/media/pcb-layout.jpg';
 
@@ -82,9 +97,16 @@ export const roles: Role[] = [
           'Assembled, debugged and hand-reworked PCBs from Altium schematics and layouts using reflow soldering, oscilloscopes, logic analysers, multimeters and bench supplies',
         ],
         reel: [
-          { image: soarBoards, alt: 'Stack of avionics circuit boards in a 3D-printed frame', caption: 'Avionics board stack' },
-          { image: soarPcb, alt: 'Blue avionics printed circuit board', caption: 'Avionics PCB' },
-          { image: soarBench, alt: 'Shivam testing avionics hardware at a lab bench', caption: 'Bench testing avionics hardware' },
+          { image: avRework, alt: 'Inspecting a PCB under a digital microscope', caption: 'Rework under the microscope' },
+          { image: avStackGold, alt: 'Gold anodised modular avionics stack with power board in the base', caption: 'Modular avionics stack' },
+          { image: avDiagram, alt: 'Systems diagram of the upper rocket: camera bay, avionics board stack on a CAN bus, battery packs and upper plumbing sensors', caption: 'Upper rocket systems diagram' },
+          { image: avStateMachine, alt: 'Rocket state machine diagram from pre-launch through ignition, launch, recovery and abort', caption: 'Rocket state machine' },
+          { image: avMotherboard, alt: 'Flight control board plugged into the motherboard on a lab table, wired to test leads', caption: 'Initial motherboard and flight control board testing' },
+          { image: avBackplane, alt: 'Daughter boards plugged into the backplane during bring-up, lit by status LEDs', caption: 'Backplane bring-up' },
+          { image: avMcu, alt: 'Close-up of a white avionics board with an STM32 microcontroller and CAN lines', caption: 'Flight board microcontroller' },
+          { image: avPmb, alt: 'Blue power management printed circuit board', caption: 'Ouroboros power management board' },
+          { image: avPlumbingBoard, alt: 'Plumbing bay board installed inside a rocket bulkhead', caption: 'Plumbing bay board' },
+          { image: avCompetition, alt: 'Avionics stack being checked at competition next to the rocket', caption: 'Final checks at competition' },
         ],
       },
       {
@@ -101,10 +123,16 @@ export const roles: Role[] = [
           'Delivered technical design presentations and gave critical feedback during design reviews',
         ],
         reel: [
-          { image: soarBay, alt: 'Shivam holding a finished avionics bay', caption: 'A finished avionics bay' },
-          { image: soarFea, alt: 'FEA stress results on an avionics bay frame', caption: 'FEA results' },
-          { image: soarRws, alt: 'Render of the Rocket Weigh System', caption: 'Rocket Weigh System' },
-          { image: soarBattery, alt: 'Lithium-ion cells mounted in a 3D-printed holder', caption: 'Flight battery pack' },
+          { image: meBayCad, alt: 'CAD render of the modular Aegis avionics bay: three stacked metal sections holding boards, a camera mount on top and a radio modem on the side', caption: 'Modular avionics bay CAD' },
+          { image: meBayPopulated, alt: 'Modular avionics bay populated with boards and a printed camera mount on top', caption: 'Bay populated with boards' },
+          { image: meBayIntegration, alt: 'Modular avionics bay mounted on the plumbing during rocket integration', caption: 'Integration into the rocket' },
+          { image: meBayAfterLaunch, alt: 'The metal-printed avionics bay after launch, scuffed and dirty with wires hanging loose, standing on a truck bed at dusk', caption: 'The bay after launch and a fall of at least 1,000 ft' },
+          { image: meFea, alt: 'FEA stress results on an avionics bay frame', caption: 'FEA results' },
+          { image: mePlumbing, alt: 'The lower plumbing assembled in the rocket, with the gold main engine valve, solenoids and wiring', caption: 'Lower plumbing integrated' },
+          { image: meRws, alt: 'Shivam holding the redesigned Rocket Weigh System', caption: 'Redesigned Rocket Weigh System' },
+          { image: meBattery, alt: 'Lithium-ion cells wrapped and mounted in a 3D-printed holder', caption: 'Flight battery pack' },
+          { image: meOuroborosBay, alt: 'Completed Ouroboros avionics bay standing on its bulkhead ring', caption: 'Ouroboros bay, completed' },
+          { image: meOldVsNew, alt: 'New modular avionics bay next to the older Ouroboros bay', caption: 'New bay next to the Ouroboros bay' },
         ],
       },
     ],
@@ -160,8 +188,8 @@ export const roles: Role[] = [
     ],
   },
   {
-    title: 'Extracurricular Workshop',
-    org: 'Embedded in Embedded',
+    title: 'Embedded in Embedded',
+    org: 'Extracurricular Workshop',
     period: '2024',
     bullets: [
       'Designed an IMU breakout board in Altium Designer, from component selection and schematic design through layout and fabrication',
