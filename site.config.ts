@@ -23,7 +23,7 @@ export type NavItem = HomeSection;
 
 export const site = {
   name: 'Shivam Desai',
-  role: 'Embedded | Mechanical | Avionics Integration',
+  role: 'Embedded | Avionics | Mechanical | Integration | Rockets ',
   description:
     'Shivam Desai — embedded software engineer working across firmware, electronics and mechanical design. Garmin, SOAR hybrid rockets, and a Hall effect thruster.',
   email: 'shivamdesai2404@gmail.com',

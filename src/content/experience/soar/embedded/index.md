@@ -32,8 +32,8 @@ gallery:
     alt: "CAD render of the avionics bay with boards mounted between rails, front and back views"
     caption: "Avionics bay CAD"
   - image: ./media/pcb-layout.jpg
-    alt: "PCB layout of a small sensor board on screen"
-    caption: "PCB layout"
+    alt: "Altium PCB layout of an IMU breakout board on screen"
+    caption: "IMU breakout board layout in Altium"
   - image: ./media/pcb-panel.jpg
     alt: "Bare panel of green and blue avionics PCBs taped to a table"
     caption: "Fresh boards from fab"
@@ -44,8 +44,8 @@ gallery:
     alt: "Close-up of a white avionics board with an STM32 microcontroller and CAN lines"
     caption: "Flight board microcontroller"
   - image: ./media/sensor-board.jpg
-    alt: "Small assembled green sensor PCB"
-    caption: "Assembled sensor board"
+    alt: "Small assembled green IMU breakout board"
+    caption: "Assembled IMU breakout board"
   - image: ./media/pcb-blue.png
     alt: "Blue power management printed circuit board"
     caption: "Ouroboros power management board"
@@ -194,13 +194,17 @@ We designed, manufactured, tested and launched this system on the Aegis hybrid r
 
 ## Sensors
 
-Sensors sit right between the avionics and mechanical worlds. Getting good data out of them takes a first-principles understanding of both the electronics and the physical system being measured. I carried out most of SOAR's sensor selection, calibration and testing: characterizing infrared sensors for automatic ignition detection, selecting thermocouples and pressure transducers and calibrating them for launches, and working on the load cells in our [Rocket Weigh System](/experience/soar/mechanical/).
+Sensors sit right between the avionics and mechanical worlds. Getting good data out of them takes a first principles understanding of both the electronics and the physical system being measured. I carried out most of SOAR's sensor selection, calibration and testing, characterizing infrared sensors for automatic ignition detection, selecting thermocouples and pressure transducers and calibrating them for launches, and working on the load cells in our [Rocket Weigh System](/experience/soar/mechanical/#rocket-weigh-system).
 
-On the avionics side, I developed a low-pass filter for the load cell readings to fix the drift we were seeing.
+<!-- On the avionics side, I developed a low-pass filter for the load cell readings to fix the drift we were seeing. -->
 
-The hardest problem was our high-power radios inducing noise in the thermocouples. A thermocouple only produces tens of microvolts per degree, so any RF noise that couples into the circuit shows up directly as temperature error. We first tried simple fixes like shielding, but they didn't solve it, so I looked at the problem from first principles. Our thermocouples were grounded: the sensing junction is welded to the probe's metal sheath, so the RF noise carried by the body the probe was mounted in went straight into the measurement. I sourced ungrounded thermocouples instead, where the sensing element is electrically isolated from the sheath and no longer touches the body conducting the noise. Along with that, we replaced cheap alternatives like screw terminals with proper thermocouple connectors. Every joint between different metals in a thermocouple circuit acts as another small thermocouple, so the wrong connectors are an easy way to introduce errors.
+<!-- Often this process included solving problems f -->
 
-For the first time in five years, SOAR had reliable thermocouple data in a high-noise competition environment.
+Some of the problems I solved included inaccurate readings from pressure transducers and load cells, rf induced noise in thermocouples and drifting readings from our load cells. I will soon make a post on some on the issues we ran into and how we fixed them!
+
+<!-- The hardest problem was our high-power radios inducing noise in the thermocouples. A thermocouple only produces tens of microvolts per degree, so any RF noise that couples into the circuit shows up directly as temperature error. We first tried simple fixes like shielding, but they didn't solve it, so I looked at the problem from first principles. Our thermocouples were grounded: the sensing junction is welded to the probe's metal sheath, so the RF noise carried by the body the probe was mounted in went straight into the measurement. I sourced ungrounded thermocouples instead, where the sensing element is electrically isolated from the sheath and no longer touches the body conducting the noise. Along with that, we replaced cheap alternatives like screw terminals with proper thermocouple connectors. Every joint between different metals in a thermocouple circuit acts as another small thermocouple, so the wrong connectors are an easy way to introduce errors. -->
+
+<!-- For the first time in five years, SOAR had reliable thermocouple data in a high-noise competition environment. -->
 
 ## Avionics and propulsion testing
 

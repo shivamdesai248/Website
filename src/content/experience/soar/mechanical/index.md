@@ -1,12 +1,16 @@
 ---
 title: Mechanical engineering
-summary: Plumbing Bay, Avionics Bay and integration, Rocket Weigh System, flight battery packs, and other miscellaneous tasks designed in SolidWorks, checked with FEA and manufactured.
+summary: Plumbing Bay, Avionics Bay and integration, Rocket Weigh System, flight battery packs, and other miscellaneous tasks such as recovery bay designs done in SolidWorks, checked with FEA and manufactured.
 order: 2
 tags: [SolidWorks, ANSYS Mechanical, DfAM, FEA, Manufacturing]
 cover: ./media/cover-fea.png
 coverAlt: FEA stress plot of an avionics bay frame, coloured from blue (low stress) to red (high stress)
 coverFit: contain
 coverOnPage: false  # card image only
+documents:
+  - title: Avionics bay design
+    file: documents/soar/avionics-bay-design.pdf
+    description: "The avionics bay design deck, covering the CAD, hardware features, structural analysis, airframe integration, manufacturing and mass budget."
 stats:
   - { value:  Avionics Integration | SolidWorks CAD and Simulation | ANSYS, label: Design and analysis }
   - { value: '4', label: Years }
@@ -52,9 +56,6 @@ gallery:
   - image: ./media/fea-result.png
     alt: "FEA stress results on an avionics bay frame"
     caption: "FEA results"
-  - image: ./media/fea-bay.png
-    alt: "Finite element analysis of the avionics bay structure"
-    caption: "FEA of the avionics bay structure"
   - image: ./media/am-bay-cad.png
     alt: "CAD render of the modular Aegis avionics bay: three stacked metal sections holding boards, a camera mount on top and a radio modem with antenna on the side"
     caption: "Modular avionics bay CAD"
@@ -129,11 +130,11 @@ The team urgently needed someone to pick up the design and integration of the av
 
 With that experience, and an eye for how parts integrate, I took part in many technical design reviews and gave critical feedback on other people's designs.
 
-I truly enjoyed this journey on SOAR: teaching myself new concepts and carrying projects end to end, using every discipline from mechanical to software. I want to keep learning mechanical engineering from first principles and explore new areas such as fluids.
+I truly enjoyed this journey on SOAR, teaching myself new concepts and completing projects end to end, using every discipline from mechanical to software. In the future, I want to keep learning mechanical engineering from first principles and explore new areas such as fluids.
 
 ## Avionics bay
 
-When I took on this project I was handed an idea to execute on an extremely tight timeline. There was a vision for it, plenty of COTS parts to integrate, and our SRAD (student researched and designed) PCBs. The concept was simple, but fitting every component into a very small space budget was hard, and it took countless design iterations and reviews. I had to think ahead about avionics integration, like umbilical positions and switches, and work with the propulsion team on where the plumbing would go. That is how I got familiar with the plumbing.
+When I took on this project I was handed an idea to execute on an extremely tight timeline. There was a vision for it, plenty of COTS parts to integrate, and our SRAD (student researched and designed) PCBs. The concept was simple, but fitting every component into a very small space budget was hard, and it took countless design iterations and reviews. I had to think ahead about avionics integration, like umbilical positions and switches, and work with the propulsion team on where the plumbing would go. That is how I got familiar with the plumbing, which led to more projects that I talk about below.
 
 After two successful launches with this design, I wanted to fix its pain points:
 
@@ -141,11 +142,11 @@ After two successful launches with this design, I wanted to fix its pain points:
 - The design was tightly coupled, so replacing one part could mean taking the whole bay apart
 - It took up a lot of space while only holding 2 flight PCBs
 - Integration on launch day took too long
-- The integration was tightly coupled with the plumbing
+- The integration was tightly coupled with the plumbing and airframe
 - Too many fasteners
 - Adding new parts meant tedious redesigns
 
-I needed a bay that could easily take on future avionics work, that was only loosely coupled to other subsystems, and that could be assembled quickly in high-stress competition conditions. Taking inspiration from CubeSats, and from how easy it is to swap RAM sticks in a PC, I reimagined the avionics bay. It featured:
+I needed a bay that could easily take on future avionics work, that was only loosely coupled to other subsystems, and that could be assembled quickly in high stress competition conditions. Taking inspiration from CubeSats, and from how easy it is to swap RAM sticks in a PC, I reimagined the avionics bay. It featured:
 
 - Motherboard and daughterboard, slot-style PCB connections
 - 1U cubes housing 3 PCBs each
@@ -163,15 +164,19 @@ What used to be a slow, critical step in the launch procedure became a quick, ro
 
 The new bay also changed how the avionics go into the rocket. It installs easily, and it is decoupled from the plumbing, so the propulsion team could work on the plumbing without removing the avionics.
 
+![The integration rods mounted on the bulkhead around the upper plumbing](./media/integration-rods.jpg "Integration rods on the bulkhead") ![The modular avionics bay stacked on the integration rods above the plumbing during assembly](./media/integration-stack.jpg "The avionics bay on the integration rods")
+
 I sized the integration structure with beam hand calculations, which gave results close to the FEA I ran in Ansys Mechanical. The team manufactured the parts in house. In use, the aluminium threaded ends galled, so we changed them to steel. The integration worked well through testing and launch.
 
-<!-- TODO: add a screenshot of the Ansys simulation here -->
+![Ansys side loading of the full avionics stack on its integration rods](./media/fea-bay.png "Side loading on the full avionics stack {width=72%}")
 
-## Sensors
+![Ansys safety factor plot of one integration rod under side loading](./media/rod-fea-side-load.png "Simulations of the integration rods {width=80%}") ![Ansys safety factor plot of a 7075 aluminium integration rod under an 8 kN load](./media/rod-fea-8kn.png "")
 
-Sensors alone don't need mechanical work, but choosing and calibrating them well takes a first-principles understanding of the mechanical systems they measure. Living between the avionics and mechanical worlds put me in a unique position, and I carried out most of SOAR's sensor selection and testing.
+<!-- ## Sensors
 
-I characterized infrared sensors for automatic ignition detection, selected thermocouples and pressure transducers and calibrated them for launches, and redesigned the Rocket Weigh System several times until we fixed the accuracy and stability problems we had been seeing.
+Sensors alone don't need mechanical work, but choosing and calibrating them well takes a first principles understanding of the mechanical systems they measure. Living between the avionics and mechanical worlds put me in a unique position, and I carried out most of SOAR's sensor selection and testing.
+
+I characterized infrared sensors for automatic ignition detection, selected thermocouples and pressure transducers and calibrated them for launches, and redesigned the Rocket Weigh System several times until we fixed the accuracy and stability problems we had been seeing. -->
 
 ## Plumbing
 
@@ -183,17 +188,38 @@ This experience paid off again when I designed the propellant feed system for my
 
 ## Rocket Weigh System
 
-SOAR inherited a Rocket Weigh System (RWS) whose readings would sometimes jump around erratically and otherwise drift without returning to zero. We found this three weeks before competition, so there was no time for a big redesign. First, I characterized the problem with tests. It came mainly from slop in the mechanical design, which loaded our S-beam load cells incorrectly. The same load cells worked perfectly in tension on our tank cradles, where they hung freely and were loaded correctly. On the RWS, the S-beam was loaded in compression and not quite along its axis, which put off-axis strain on it that it wasn't designed to handle.
+### The Problem
 
-With no time to source a new load cell, I had to keep the same concept but shrink the error to a range that was safe to operate in, without readings so far off that our fill operator could overfill and burst the tank. Within a week I redesigned the system around a linear rail, which restricts loading to one axis, and mounted the load cell assembly in line with the rocket's axis. The design also let us add or remove ball joints, so connections could be free to rotate or fixed depending on what we saw in real testing. This brought the error within limits that let us launch, but the system was still very sensitive to how the rocket was set up and where it was mounted on the assembly. We had many issues with how smoothly the rocket slid on the rail, and with the design of the lugs.
+SOAR inherited a Rocket Weigh System (RWS) whose readings would sometimes jump around erratically and otherwise drift without returning to zero. We found this three weeks before competition, so there was no time for a big redesign. First, I characterized the problem with tests. It came mainly from slop in the mechanical design (you can see it sag in the photo below), which loaded our S-beam load cells incorrectly. The same load cells worked perfectly in tension on our tank cradles, where they hung freely and were loaded correctly. On the RWS, the S-beam was loaded in compression and not quite along its axis, which put off-axis strain on it that it wasn't designed to handle.
 
-For Aegis I finally had time to rethink the design completely. The real issue was how we were loading the sensor, so the question became: why were we using an S-beam load cell at all? As you might guess, because it had been passed down to us and nobody had questioned it. Researching other types of load cells and how they work, I came across the shear beam load cell.
+![The original Rocket Weigh System that SOAR inherited, mounted at the end of the launch rail on the trailer](./media/rws-old.jpg "The Rocket Weigh System we inherited")
 
-An S-beam measures the bending in its body, so it is only accurate when the load runs straight through its axis. Any eccentric or side load adds bending of its own, and that shows up as error. A shear beam instead measures shear strain in a thin web at its neutral axis. The shear along the beam is the same wherever the load is applied, so the reading barely changes when the load shifts position or picks up a side component. That is why shear beams are the standard choice for platform scales and for weighing tanks, silos and hoppers, where the load is never perfectly centred.
 
-With the shear beam load cell, the design and assembly became much simpler. The system was far less sensitive to wind and side loads, the readings no longer drifted, and noise was low enough that no extra signal filtering was needed. It worked great in testing, but the world isn't perfect. On our launch attempt we saw an anomaly: the sensor stopped reading accurately during fill, then went back to normal right after launch. The cause was the statically mounted fill arm, which was holding the rocket up and not letting it weigh down freely on the RWS. We knew in advance this could be a problem, because it was wrong in principle, but it had worked in earlier tests with the fill arm and there was no time to redesign that part, so the team decided the risk was worth it. Alas, we were wrong, and it became a problem when it mattered most.
+### The First Redesign
 
-![The second Rocket Weigh System on the launch rail: the S-beam load cell assembly on a linear rail, in line with the rocket](./media/rws-installed.jpg "Quick fix: a linear rail and an in-line S-beam") ![The redesigned Rocket Weigh System on the trailer: a shear beam load cell on a triangular mount](./media/rws-v2.jpg "Aegis: a shear beam load cell")
+With no time to source a new load cell, I had to keep the same concept but shrink the error to a range that was safe to operate in. Within a week I redesigned the system around a linear rail, which restricts loading to one axis, and mounted the load cell assembly in line with the rocket's axis to reduce any chance of off axis loading. The design also let us add or remove ball joints, so connections could be free to rotate or fixed depending on results from our testing. This brought the error within limits that let us launch, but the system was still very sensitive to how the rocket was set up and where it was mounted on the assembly. We still had many issues with how smoothly the rocket slid on the rail, and with the design of the launch lugs which had loose tolerances and could restrict free motion of the rocket on the rail.
+
+![The second Rocket Weigh System on the launch rail: the S-beam load cell assembly on a linear rail, in line with the rocket](./media/rws-installed.jpg "A linear rail and S-beam load cell RWS")
+
+
+### The Final Design
+
+For Aegis I finally had time to rethink the design completely. The real issue was how we were loading the sensor, so I took a step back, why were we using an S-beam load cell at all? As you might guess, because it had been passed down to us and nobody had questioned it. 
+
+Many load cells have strain gauges bonded to their surface and work on the bending beam principle. When a force is applied, the load cell's body bends slightly, and the strain gauges stretch or compress with it. That changes their electrical resistance, which a Wheatstone bridge turns into a voltage proportional to the load. The strain gauges only measure strain in the direction they are aligned with, and the load cell is calibrated for a load acting straight along its axis. Hence, any eccentric or side load adds bending of its own, and that shows up as error or drift.
+
+In comparison an alternate type of load cell exists, one that measures the shear strains across a thin web (like an I beam) at its neutral axis (what neutral axis is). The shear along the beam is the same wherever the load is applied, so the reading barely changes when the load shifts position or picks up a side component. That is why shear beams are the standard choice for platform scales and for weighing tanks, silos and hoppers, where the load is never perfectly centred.
+
+With the shear beam load cell, the design and assembly became much simpler. The system was far less sensitive to wind and side loads, and the readings no longer drifted. Earlier, I mentioned problems with the rocket moving erratically along the launch rail because of friction and incorrectly toleranced launch lugs. We did a quick redesign of the launch lugs and kept the launch rail as clean and well lubricated as possible. Reliability improved a lot, although a bad setup still caused issues occasionally.
+
+While the system worked in testing, the world isn't perfect. On our launch attempt we saw an anomaly where the sensor stopped reading accurately during fill, then went back to normal right after launch. The cause was the statically mounted fill arm, which was holding the rocket up instead of letting its weight rest freely on the RWS. We knew in advance this could be a problem, because it was wrong in principle. But it had worked in earlier tests with the fill arm, and there was no time to redesign that part, so the team decided the risk was worth it. Alas, we were wrong, and it became a problem when it mattered most.
+
+
+<!-- An S-beam measures the bending in its body, so it is only accurate when the load runs straight through its axis. Any eccentric or side load adds bending of its own, and that shows up as error. A shear beam instead measures shear strain in a thin web at its neutral axis. The shear along the beam is the same wherever the load is applied, so the reading barely changes when the load shifts position or picks up a side component. That is why shear beams are the standard choice for platform scales and for weighing tanks, silos and hoppers, where the load is never perfectly centred.
+
+With the shear beam load cell, the design and assembly became much simpler. The system was far less sensitive to wind and side loads, the readings no longer drifted, and noise was low enough that no extra signal filtering was needed. It worked great in testing, but the world isn't perfect. On our launch attempt we saw an anomaly: the sensor stopped reading accurately during fill, then went back to normal right after launch. The cause was the statically mounted fill arm, which was holding the rocket up and not letting it weigh down freely on the RWS. We knew in advance that this could be a problem, because it was wrong in principle, but it had worked in earlier tests with the fill arm and there was no time to redesign that part, so the team decided the risk was worth it. Alas, we were wrong, and it became a problem when it mattered most. -->
+
+![The redesigned Rocket Weigh System on the trailer: a shear beam load cell on a triangular mount](./media/rws-v2.jpg "A shear beam load cell based RWS")
 
 ## Takeaways
 

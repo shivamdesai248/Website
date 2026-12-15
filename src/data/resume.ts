@@ -14,6 +14,8 @@ import soarBay from '../content/experience/soar/mechanical/media/avionics-bay-in
 import soarFea from '../content/experience/soar/mechanical/media/fea-result.png';
 import soarRws from '../content/experience/soar/mechanical/media/rws-render.png';
 import soarBattery from '../content/experience/soar/mechanical/media/battery-pack.png';
+import imuBoard from '../content/experience/soar/embedded/media/sensor-board.jpg';
+import imuLayout from '../content/experience/soar/embedded/media/pcb-layout.jpg';
 
 /**
  * Single source for the resume page, the home page skills section and the
@@ -49,13 +51,13 @@ export const roles: Role[] = [
   {
     title: 'Embedded Software Engineer 1',
     org: 'Garmin',
-    team: 'Sensor Core platform team',
+    team: 'Sensor Core Platform (SCP)',
     period: 'Jul 2026 – Present',
     experience: 'garmin',
     bullets: [
-      'Develop C++ firmware for Sensor Core, a shared sensor platform that ties low-level modules, the operating system and app features together, so product teams can integrate new sensors without starting from scratch',
-      'Brought up a new product board at the lowest level, reviewing the schematic and integrating the SPI, I²C and UART communication drivers so higher-level software could run on the new hardware',
-      'Research and build AI-assisted engineering workflows, including agents and skills that automate repetitive parts of firmware development',
+      'Brought up a new product board at the lowest level: reviewed the schematic, integrated the Sensor Core Platform, and integrated and debugged the SPI, I²C and UART drivers so higher-level software could run on the new hardware',
+      'Develop C++ firmware on the Sensor Core Platform, which ties hardware modules (HAL), the operating system and app features together into one common platform for product teams',
+      'Built AI agents and skills that root-cause CI failures, automate release pull-ups for product teams (taking the process from days to about an hour) and debug hardware with GDB',
     ],
   },
   {
@@ -67,15 +69,17 @@ export const roles: Role[] = [
     bullets: [],
     groups: [
       {
-        name: 'Avionics and software',
+        name: 'Avionics and testing',
         bullets: [
-          'Led the integration and testing of the electrical and embedded avionics for the Ouroboros hybrid rocket, bringing hardware, firmware and ground equipment together for flight',
-          'Defined the high-level architecture of a new modular avionics system for the Aegis and Athena rockets, covering onboard and ground avionics, so boards can be reused and upgraded from one rocket to the next',
-          'Developed a real-time flight operating system in C++ on FreeRTOS for STM32 microcontrollers, built around state machines that step the rocket safely through each phase of operation',
-          'For Ouroboros, implemented software timers, state transitions, failure callbacks that put the rocket in a safe state when something goes wrong, and Protocol Buffers serialisation over UART for structured messages between subsystems',
-          'For the Aegis Flight Control Board, built OS-level messaging and sensor drivers, and integrated safety-critical systems such as engine valve control',
-          'Tested the main engine valve and onboard sensors (pressure transducers, thermocouples and infrared sensors), calibrating them and checking their response before flight',
-          'Assembled and debugged PCBs from Altium designs using reflow soldering, oscilloscopes, logic analysers, multimeters and bench supplies, tracking down hardware and software issues such as incorrect ADC readings',
+          'Led the integration and testing of the avionics systems for the Ouroboros and Aegis hybrid rockets, bringing hardware, firmware and ground equipment together for flight',
+          'Designed the high-level architecture of a new modular avionics system for Aegis, with daughter boards on a shared motherboard over a common CAN bus, so boards can be reused and upgraded from one rocket to the next',
+          'Worked on the development of a real-time embedded operating system in C++ based on FreeRTOS',
+          'Worked with I²C, SPI, UART, CAN and RS485 communication, and serialised data with Protocol Buffers and COBS for structured messages between subsystems',
+          'Implemented software timers and state machines that step the rocket safely through each phase of operation, and designed OS-level features such as publish-subscribe messaging and software watchdogs',
+          'Implemented embedded software for sensors and actuators, including solenoids, pressure transducers, servos, thermocouples and load cells',
+          'Supported static fires on an off-the-shelf NI DAQ and LabVIEW system, diagnosing issues such as DAQ channel bleed and sensor connection faults',
+          'Tested the plumbing bay electronics for harsh environments, diagnosing moisture and temperature issues, potting the electronics and selecting connectors',
+          'Assembled, debugged and hand-reworked PCBs from Altium schematics and layouts using reflow soldering, oscilloscopes, logic analysers, multimeters and bench supplies',
         ],
         reel: [
           { image: soarBoards, alt: 'Stack of avionics circuit boards in a 3D-printed frame', caption: 'Avionics board stack' },
@@ -84,15 +88,17 @@ export const roles: Role[] = [
         ],
       },
       {
-        name: 'Mechanical design and integration',
+        name: 'Mechanical design and avionics integration',
         bullets: [
-          'Led the mechanical design of avionics integration for the Ouroboros, Aegis and Athena hybrid rockets',
-          'Designed the Ouroboros avionics bay in SolidWorks to fit the onboard electronics within tight size limits and radio-transparency requirements, and built it with laser cutting, waterjet cutting and FDM 3D printing',
-          'Designed a modular, metal and polymer additively manufactured avionics bay for Aegis using DfAM principles, packaging the avionics within the 6.65 in airframe while withstanding flight acceleration and vibration',
-          'Validated structures with hand calculations and FEA in ANSYS Mechanical and SolidWorks, checking loading, deflection and failure risk before manufacturing',
-          'Redesigned the Rocket Weigh System for Ouroboros and built a new iteration for Aegis to resolve load-cell drift, giving accurate and repeatable rocket mass measurements',
-          'Designed 21700 and 18650 Li-ion flight battery packs for Ouroboros and Aegis, sized for the avionics power budget and retained against flight loads',
-          'Presented designs at technical design reviews and gave critical feedback on other teams\' designs',
+          'Led the mechanical design of avionics integration for the Ouroboros and Aegis hybrid rockets',
+          'Designed a modular, additively manufactured avionics bay for Aegis using DfAM principles, with slot-in PCBs, a front connector shield and a standard mounting interface for off-the-shelf components, decoupled from the plumbing for fast launch-day integration',
+          'Performed structural analysis with hand calculations and FEA in ANSYS Mechanical and SolidWorks, checking loading, deflection and failure risk before manufacturing',
+          'Prepared drawings and worked with manufacturers and machinists to finalise designs for production',
+          'Integrated a new student-designed main engine valve and its surrounding plumbing in CAD for Ouroboros',
+          'Redesigned the Rocket Weigh System, the load-cell instrumentation used during propellant fill, for Ouroboros, then rebuilt it for Aegis around a shear beam load cell to remove drift and side-load sensitivity',
+          'Designed 21700 and 18650 Li-ion flight battery packs to power the avionics on Ouroboros and Aegis',
+          'Designed the Ouroboros avionics bay in SolidWorks to meet radio-transparency and size constraints, and built it with laser cutting, waterjet cutting and FDM 3D printing',
+          'Delivered technical design presentations and gave critical feedback during design reviews',
         ],
         reel: [
           { image: soarBay, alt: 'Shivam holding a finished avionics bay', caption: 'A finished avionics bay' },
@@ -110,12 +116,12 @@ export const roles: Role[] = [
     period: 'Sep 2025 – Apr 2026',
     experience: 'astropulse',
     bullets: [
-      'Led the research and design of a Hall effect thruster for small satellites, taking it from concept to a manufacturable, testable prototype; the project won gold in the multidisciplinary engineering category and raised over $5,000 in sponsorship',
-      'Designed and validated the magnetic circuit at the heart of the thruster through material selection, iterative ANSYS Maxwell simulation and field measurements checked against the simulation',
+      'Pitched and led a team of six to research and design a Hall effect thruster, from concept to a vacuum-tested prototype; the project won gold in the multidisciplinary category at the Schulich Engineering Design Fair and raised over $5,000 from sponsors',
+      'Designed and validated the magnetic field core through material selection, iterative ANSYS Maxwell simulation and gaussmeter measurements that came within 1% of the simulation',
       'Designed the thruster architecture, injector, channel walls and subsystem interfaces through research, materials selection and CAD',
-      'Contributed to the propellant feed system and vacuum test setup, validating them with leak and vacuum testing so the thruster could be run safely in the chamber',
+      'Contributed to the design of the propellant feed system and vacuum test setup, validating them with leak and vacuum testing so the thruster could be run safely in the chamber',
       'Ran SolidWorks thermal simulations to guide part sizing, design refinement and the tolerances on manufacturing drawings',
-      'Machined metal and ceramic components on the lathe, mill and waterjet, and completed final assembly of the thruster and propellant feed system',
+      'Machined metal and ceramic components on the lathe, mill and waterjet, and completed the final clean assembly of the thruster and propellant feed system',
       'Coordinated design reviews, progress tracking, resource requests and technical deliverables, while supporting vacuum testing and clean-room integration',
     ],
     reel: [
@@ -129,11 +135,20 @@ export const roles: Role[] = [
   {
     title: 'Software Engineering Intern',
     org: 'Garmin',
-    team: 'MultiSport Sensors · Optical Platform Technology',
+    team: 'Optical Platform Technology · MultiSport Sensors',
     period: 'May 2024 – Aug 2025',
     experience: 'garmin',
     bullets: [],
     groups: [
+      {
+        name: 'Optical Platform Technology',
+        bullets: [
+          'Converted a legacy C codebase to a C++ architecture and designed an extensible C++ biosensor driver framework, so next-generation biosensors can be added without rewriting existing drivers',
+          'Developed next-generation biosensor features and PPG embedded drivers, along with mechanical end-of-life testing and data-collection watch interfaces',
+          'Built FARM (Fake AFE Register Map), a test mocking framework that enabled end-to-end testing of analog front-end (AFE) driver code without physical hardware',
+          'Implemented and debugged a new C++ manufacturing test framework, and worked with teams in Taiwan to resolve production sensor noise and manufacturing test failures',
+        ],
+      },
       {
         name: 'MultiSport Sensors',
         bullets: [
@@ -142,15 +157,19 @@ export const roles: Role[] = [
           'Worked with the software, electrical and technical services teams to debug legacy code and integrate speed and cadence algorithms',
         ],
       },
-      {
-        name: 'Optical Platform Technology',
-        bullets: [
-          'Converted a legacy C codebase to a C++ architecture and designed an extensible C++ biosensor driver framework, so next-generation biosensors can be added without rewriting existing drivers',
-          'Worked on next-generation biosensor features and PPG drivers, plus mechanical end-of-life testing and data-collection watch interfaces',
-          'Built FARM (Fake AFE Register Map), a mocking framework that lets analog front-end driver code be tested end to end without physical hardware',
-          'Implemented and debugged a new C++ manufacturing test framework, and worked with manufacturing teams to resolve production sensor noise and test failures',
-        ],
-      },
+    ],
+  },
+  {
+    title: 'Extracurricular Workshop',
+    org: 'Embedded in Embedded',
+    period: '2024',
+    bullets: [
+      'Designed an IMU breakout board in Altium Designer, from component selection and schematic design through layout and fabrication',
+      'Took part in workshops on developing basic embedded and operating systems',
+    ],
+    reel: [
+      { image: imuBoard, alt: 'Small assembled green IMU breakout board', caption: 'Assembled IMU breakout board' },
+      { image: imuLayout, alt: 'Altium PCB layout of the IMU breakout board on screen', caption: 'IMU breakout board layout in Altium' },
     ],
   },
   {
@@ -194,23 +213,23 @@ export interface SkillGroup {
 export const skills: SkillGroup[] = [
   {
     name: 'Software and firmware',
-    items: ['C', 'C++', 'FreeRTOS', 'Python', 'JavaScript', 'React', 'ROS', 'Arduino', 'GoogleTest', 'Protocol Buffers'],
+    items: ['C', 'C++', 'FreeRTOS', 'Python', 'JavaScript', 'React', 'ROS', 'Arduino', 'LabVIEW', 'GoogleTest', 'Protocol Buffers'],
   },
   {
     name: 'Electrical and test',
-    items: ['SPI / I²C / UART', 'BLE', 'Board bring-up', 'Schematic review', 'Altium', 'Oscilloscopes', 'Logic analyzers', 'SMD soldering'],
+    items: ['SPI / I²C / UART', 'CAN / RS485', 'BLE', 'Board bring-up', 'Schematic review', 'Altium', 'Oscilloscopes', 'Logic analyzers', 'NI DAQ', 'SMD and through-hole soldering'],
   },
   {
     name: 'Mechanical and simulation',
-    items: ['SolidWorks', 'SolidWorks Simulation', 'ANSYS Mechanical', 'ANSYS Maxwell', 'nTop', 'DfAM', 'Thermal analysis'],
+    items: ['SolidWorks', 'SolidWorks Simulation', 'ANSYS Mechanical', 'ANSYS Electronics (Maxwell)', 'nTop', 'DfAM', 'Thermal analysis'],
   },
   {
     name: 'Manufacturing',
-    items: ['Manual lathe and mill', 'Waterjet', 'Laser cutting', 'Metal and polymer 3D printing', 'Vacuum testing'],
+    items: ['Manual lathe and mill', 'Waterjet', 'Laser cutting', 'Metal and polymer 3D printing', 'Vacuum and leak testing'],
   },
   {
     name: 'Tools',
-    items: ['Git', 'Gerrit', 'STM32CubeIDE', 'IAR Embedded Workbench', 'MPLAB', 'Saleae Logic', 'VS Code', 'Figma', 'Blender'],
+    items: ['Git', 'GitHub', 'Gerrit', 'GDB', 'STM32CubeIDE', 'IAR Embedded Workbench', 'MPLAB', 'Saleae Logic', 'Termite', 'PuTTY', 'VS Code', 'Figma', 'Blender'],
   },
 ];
 
