@@ -21,7 +21,7 @@ const [first, last] = site.name.toUpperCase().split(' ');
     <h1 id="hero-name" class="wordmark name">{first}<br />{last}</h1>
     <p class="h-display headline">{site.role}</p>
     <!-- <p class="h-display headline">Code that flies,<br />hardware that works.</p> -->
-    <p class="intro">Software engineering with a minor in mechatronics</p>
+    <!-- <p class="intro">Software engineering with a minor in mechatronics</p> -->
     <div class="ctas">
       {/* Primary button: the blog when it's on, otherwise About. Secondary jumps to Experience. */}
       {site.features.blog ? <Pill href={url('/blog')}>Read the blog</Pill> : <Pill href={url('/#about')}>About me</Pill>}
