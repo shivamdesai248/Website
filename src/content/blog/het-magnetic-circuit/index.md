@@ -6,7 +6,7 @@ tags: [propulsion, magnetics, ANSYS Maxwell]
 experience: astropulse
 cover: ./media/cover.jpg
 coverAlt: "Render of the AstroPulse magnetic core with its ring of permanent magnets, shown whole and in cross-section"
-draft: false
+draft: true
 ---
 
 A Hall effect thruster only works if its magnetic field is right. The field has to trap electrons near the exit of the thruster channel so they ionise the propellant, while leaving the much heavier ions free to accelerate out and produce thrust. On AstroPulse I, I owned the design of the magnetic circuit that makes that field. This post walks through how we got from a target number to a measured field.

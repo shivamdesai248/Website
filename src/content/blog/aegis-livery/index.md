@@ -19,9 +19,9 @@ As a bonus, I wanted to solve another problem. Decaling previous rockets was ext
 
 ## The idea
 
-The design was inspired by the wreaths of classical mythology, gold leaves winding up a white body, around the **AEGIS** wordmark and the team motto *Principia Vincunt Omnia* (roughly "principles conquer all"). Around that sit the Alberta coat of arms, the SOAR and University of Calgary marks, a gold maple-leaf nose cone and a column of sponsor logos.
+The design was inspired by the wreaths of classical mythology, gold leaves winding up a white body, around the **AEGIS** wordmark and the team motto *Principia Vincunt Omnia* (roughly "principles conquer all"). Around that sit the Alberta coat of arms, the SOAR and University of Calgary marks, a gold maple leaf nose cone and a column of sponsor logos.
 
-My original plan was more ambitious. I wanted to lay the wreath pattern out and paint over it, so the composite body tubes would show through the design. With last-minute constraints, the paint shop only had time for one solid base coat, so the wreath went on as decals over white instead. Something to keep in mind for future designs.
+My original plan was more ambitious. I wanted to lay the wreath pattern out and paint over it, so the composite body tubes would show through the design. With last minute constraints, the paint shop only had time for one solid base coat, so the wreath went on as decals over white instead. Something to keep in mind for future designs.
 
 ## Figma
 
