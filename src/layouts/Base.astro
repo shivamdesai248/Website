@@ -60,6 +60,12 @@ const ogImage = image ? new URL(image, Astro.site).href : undefined;
     </main>
     <Footer />
     <Lightbox />
+    {/* Visitor stats (GoatCounter). Off until site.goatcounter is set, and never counts local dev visits. */}
+    {
+      import.meta.env.PROD && site.goatcounter && (
+        <script is:inline async data-goatcounter={`https://${site.goatcounter}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>
+      )
+    }
     {/* GIF-style clips (Markdown video ending in #loop) pause and get controls when the visitor prefers reduced motion. */}
     <script is:inline>
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

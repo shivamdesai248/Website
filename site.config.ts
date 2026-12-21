@@ -40,6 +40,14 @@ export const site = {
   url: env.SITE_URL || 'https://shivamdesai248.github.io',
   base: env.SITE_BASE || '/',
 
+  /**
+   * GoatCounter visitor stats. Put your GoatCounter code here (the "mysite" part of
+   * mysite.goatcounter.com) to turn counting on; leave it '' to turn it off.
+   * Only the built site counts visits, so `npm run dev` never adds to the numbers.
+   * See your stats at https://<code>.goatcounter.com
+   */
+  goatcounter: 'sd24' as string,
+
   /** Theme a first-time visitor sees ('dark' or 'light'). The toggle remembers a visitor's own choice. */
   defaultTheme: 'light' as 'dark' | 'light',
 
