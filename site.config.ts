@@ -48,6 +48,13 @@ export const site = {
    */
   goatcounter: 'sd24' as string,
 
+  /**
+   * Google Analytics 4. Put your measurement ID here (looks like 'G-XXXXXXXXXX',
+   * from Admin > Data streams in Google Analytics) to turn it on; leave it '' to turn it off.
+   * Like GoatCounter, only the built site is tracked, never `npm run dev`.
+   */
+  googleAnalytics: 'G-2FX5SG82EY' as string,
+
   /** Theme a first-time visitor sees ('dark' or 'light'). The toggle remembers a visitor's own choice. */
   defaultTheme: 'light' as 'dark' | 'light',
 

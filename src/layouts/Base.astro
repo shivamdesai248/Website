@@ -37,6 +37,21 @@ const ogImage = image ? new URL(image, Astro.site).href : undefined;
     {ogImage && <meta property="og:image" content={ogImage} />}
     <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
     <meta name="theme-color" content={site.defaultTheme === 'dark' ? '#0a0a0a' : '#f4f4f1'} />
+    {/* Google Analytics 4. Off until site.googleAnalytics is set, and never tracks local dev visits. */}
+    {
+      import.meta.env.PROD && site.googleAnalytics && (
+        <>
+          <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.googleAnalytics}`}></script>
+          <script is:inline define:vars={{ gaId: site.googleAnalytics }}>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { dataLayer.push(arguments); }
+            window.gtag = gtag;
+            gtag('js', new Date());
+            gtag('config', gaId);
+          </script>
+        </>
+      )
+    }
     {
       site.features.themeToggle && (
         <script is:inline define:vars={{ defaultTheme: site.defaultTheme }}>
