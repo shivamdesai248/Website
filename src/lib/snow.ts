@@ -38,7 +38,7 @@ type Particle = {
 };
 
 const COL = 3; // pile column width, px
-const MAX_PILE_FRACTION = 0.12; // pile height cap, as a fraction of the viewport height
+const MAX_PILE_FRACTION = 0.1; // pile height cap, as a fraction of the viewport height
 const FILL_SECONDS = 290; // roughly how long an empty pile takes to reach the cap (under 6 minutes)
 const GRAVITY = 900; // px/s² (scaled down: snow is light and drag-limited)
 const DRAG = 2.2; // 1/s, pulls velocity back toward terminal fall speed
