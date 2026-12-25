@@ -44,6 +44,15 @@
   --bar-blur: 10px;
   --warn: #e0a526;
   --danger: #e5534b;
+  /* Winter snow (src/lib/snow.ts reads these; shade is an "r, g, b" triplet). */
+  --snow-flake: rgba(255, 255, 255, 0.92);
+  --snow-pile-top: #f4f7fa;
+  --snow-pile-mid: #dfe7ef;
+  --snow-pile-bottom: #b8c6d6;
+  --snow-shade-rgb: 104, 130, 168;
+  --snow-crest: rgba(255, 255, 255, 0.6);
+  --snow-edge: transparent;
+  --snow-glint: #ffffff;
 }
 
 [data-theme='light'] {
@@ -70,6 +79,15 @@
   --bar-blur: 8px;
   --warn: #a86d00;
   --danger: #c4302b;
+  /* White snow disappears on --bg, so light mode flakes are a soft blue grey. */
+  --snow-flake: rgba(140, 164, 194, 0.85);
+  --snow-pile-top: #ffffff;
+  --snow-pile-mid: #f2f6fa;
+  --snow-pile-bottom: #dde6f0;
+  --snow-shade-rgb: 128, 154, 190;
+  --snow-crest: rgba(255, 255, 255, 0.6);
+  --snow-edge: rgba(222, 229, 238, 0.9);
+  --snow-glint: #aac8eb;
 }
 
 /* ───────────────────────── Base ───────────────────────── */

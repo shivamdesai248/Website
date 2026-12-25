@@ -664,15 +664,51 @@ export function startSnow(canvas: HTMLCanvasElement, opts: { fresh?: boolean } =
     requestAnimationFrame(step);
   }
 
-  function draw() {
-    const light = document.documentElement.dataset.theme !== 'dark';
-    ctx.clearRect(0, 0, W, H);
-    drawFlakes(light);
-    drawPile(light);
+  /** Snow colours come from the --snow-* tokens in global.css, re-read when the theme changes. */
+  type Palette = {
+    flake: string;
+    pileTop: string;
+    pileMid: string;
+    pileBottom: string;
+    shade: [number, number, number];
+    crest: string;
+    edge: string;
+    glint: string;
+  };
+  let palette: Palette | null = null;
+  let paletteTheme = '';
+  function readPalette(theme: string): Palette {
+    if (palette && paletteTheme === theme) return palette;
+    const cs = getComputedStyle(document.documentElement);
+    const v = (name: string, fallback: string) => cs.getPropertyValue(name).trim() || fallback;
+    const rgb = v('--snow-shade-rgb', '128, 154, 190')
+      .split(',')
+      .map((n) => Number(n.trim()) || 0);
+    palette = {
+      flake: v('--snow-flake', 'white'),
+      pileTop: v('--snow-pile-top', 'white'),
+      pileMid: v('--snow-pile-mid', 'white'),
+      pileBottom: v('--snow-pile-bottom', 'white'),
+      shade: [rgb[0] ?? 0, rgb[1] ?? 0, rgb[2] ?? 0],
+      crest: v('--snow-crest', 'white'),
+      edge: v('--snow-edge', 'transparent'),
+      glint: v('--snow-glint', 'white'),
+    };
+    paletteTheme = theme;
+    return palette;
   }
 
-  function drawFlakes(light: boolean) {
-    const colour = light ? 'rgba(140,164,194,0.85)' : 'rgba(255,255,255,0.92)';
+  function draw() {
+    const theme = document.documentElement.dataset.theme || 'dark';
+    const light = theme !== 'dark';
+    const pal = readPalette(theme);
+    ctx.clearRect(0, 0, W, H);
+    drawFlakes(pal);
+    drawPile(light, pal);
+  }
+
+  function drawFlakes(pal: Palette) {
+    const colour = pal.flake;
     // Round flakes and thrown clumps: one filled path.
     const round = new Path2D();
     // Crystals: six arms (three lines through the centre), with side branches on the big
@@ -719,7 +755,7 @@ export function startSnow(canvas: HTMLCanvasElement, opts: { fresh?: boolean } =
     ctx.stroke(big);
   }
 
-  function drawPile(light: boolean) {
+  function drawPile(light: boolean, pal: Palette) {
     const n = heights.length;
     if (!n) return;
     let any = false;
@@ -752,15 +788,9 @@ export function startSnow(canvas: HTMLCanvasElement, opts: { fresh?: boolean } =
 
     // Body: bright near the surface, cooler and bluer deeper down, like snow in shade.
     const grad = ctx.createLinearGradient(0, H - maxPile, 0, H);
-    if (light) {
-      grad.addColorStop(0, '#ffffff');
-      grad.addColorStop(0.55, '#f2f6fa');
-      grad.addColorStop(1, '#dde6f0');
-    } else {
-      grad.addColorStop(0, '#f4f7fa');
-      grad.addColorStop(0.55, '#dfe7ef');
-      grad.addColorStop(1, '#b8c6d6');
-    }
+    grad.addColorStop(0, pal.pileTop);
+    grad.addColorStop(0.55, pal.pileMid);
+    grad.addColorStop(1, pal.pileBottom);
     ctx.fillStyle = grad;
     ctx.fill(body);
 
@@ -800,7 +830,7 @@ export function startSnow(canvas: HTMLCanvasElement, opts: { fresh?: boolean } =
     const rows = shadeImg.height;
     const data = shadeImg.data;
     const topY = H - rows * 2;
-    const [sr, sg, sb] = light ? [128, 154, 190] : [104, 130, 168];
+    const [sr, sg, sb] = pal.shade;
     const peak = light ? 0.2 : 0.3;
     for (let i = 0; repaint && i < n; i++) {
       const sh = shadeArr[i] * peak;
@@ -831,22 +861,22 @@ export function startSnow(canvas: HTMLCanvasElement, opts: { fresh?: boolean } =
     ctx.globalAlpha = 1;
 
     // A soft bright crest just inside the surface, where the light catches the top.
-    ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+    ctx.strokeStyle = pal.crest;
     ctx.lineWidth = 2;
     ctx.translate(0, 1.2);
     ctx.stroke(top);
     ctx.translate(0, -1.2);
     ctx.restore();
 
-    // In light mode, a near-white edge so white snow still separates from the page.
-    if (light) {
+    // A near-white edge so white snow still separates from the page (transparent in dark mode).
+    if (pal.edge !== 'transparent') {
       ctx.lineWidth = 1;
-      ctx.strokeStyle = 'rgba(222,229,238,0.9)';
+      ctx.strokeStyle = pal.edge;
       ctx.stroke(top);
     }
 
     // Sparkle: a few glints on the surface that twinkle.
-    ctx.fillStyle = light ? 'rgba(170,200,235,1)' : 'rgba(255,255,255,1)';
+    ctx.fillStyle = pal.glint;
     for (const g of glints) {
       if (heights[g.i] < 3) continue;
       const t = Math.sin(time * g.sp + g.ph);
