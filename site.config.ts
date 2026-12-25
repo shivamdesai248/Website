@@ -3,7 +3,7 @@
  *
  * Flags can also be overridden at build time with environment variables
  * (used by `npm run check:flags`): SITE_BLOG, SITE_DESIGN, SITE_THEME_TOGGLE,
- * SITE_DRAFTS = "true" | "false".
+ * SITE_SNOW, SITE_DRAFTS = "true" | "false".
  */
 
 const env: Record<string, string | undefined> =
@@ -67,6 +67,12 @@ export const site = {
     cpp: flag('SITE_CPP', false),
     /** Light/dark toggle. When false the site is `defaultTheme` only. */
     themeToggle: flag('SITE_THEME_TOGGLE', true),
+    /**
+     * Winter theme: snow falls over the page, blows around the pointer, piles up along the
+     * bottom (up to 12% of the window height) and gets thrown about by fast scrolling. Set to false
+     * to turn it off. Visitors with reduced motion turned on never see it.
+     */
+    snow: flag('SITE_SNOW', true),
     /** Include posts/items marked `draft: true` (for previewing only — keep false). */
     showDrafts: flag('SITE_DRAFTS', false),
     /** Photo reels under roles on the Resume page (set per role with `reel:` in src/data/resume.ts). */

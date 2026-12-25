@@ -4,6 +4,7 @@ import { navLinks } from '../lib/nav';
 import { url } from '../lib/url';
 import Pill from './Pill.astro';
 import ThemeToggle from './ThemeToggle';
+import SnowToggle from './SnowToggle.astro';
 import MobileMenu from './MobileMenu';
 
 /**
@@ -27,6 +28,7 @@ const links = navLinks();
       {links.map((l) => <a href={l.href}>{l.label}</a>)}
     </nav>
     <div class="right">
+      {site.features.snow && <SnowToggle />}
       {site.features.themeToggle && <ThemeToggle client:load />}
       <Pill href={url('/resume')} size="sm" class="resume">Resume</Pill>
       <MobileMenu client:idle links={links} resumeHref={url('/resume')} />
@@ -105,7 +107,7 @@ const links = navLinks();
     gap: 10px;
   }
 
-  /* Round icon buttons (theme toggle, menu) */
+  /* Round icon buttons (snow, theme toggle, menu) */
   .right :global(.icon-btn) {
     position: relative;
     z-index: 2;
@@ -209,7 +211,8 @@ const links = navLinks();
       padding-block: 14px;
     }
     .topbar[data-scrolled]:not([data-menu-open]) .brand,
-    .topbar[data-scrolled]:not([data-menu-open]) .right :global(.theme-toggle) {
+    .topbar[data-scrolled]:not([data-menu-open]) .right :global(.theme-toggle),
+    .topbar[data-scrolled]:not([data-menu-open]) .right :global(.snow-toggle) {
       opacity: 0;
       visibility: hidden;
     }
@@ -221,7 +224,8 @@ const links = navLinks();
       border-color: var(--line-strong);
     }
     .brand,
-    .right :global(.theme-toggle) {
+    .right :global(.theme-toggle),
+    .right :global(.snow-toggle) {
       transition: opacity 0.2s ease, visibility 0.2s ease;
     }
   }

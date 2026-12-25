@@ -9,8 +9,8 @@ const fail = (msg) => {
 };
 
 const variants = [
-  { name: 'all-on', out: '.check/on', env: { SITE_BLOG: 'true', SITE_DESIGN: 'true', SITE_CPP: 'true', SITE_THEME_TOGGLE: 'true', SITE_DRAFTS: 'true' } },
-  { name: 'all-off', out: '.check/off', env: { SITE_BLOG: 'false', SITE_DESIGN: 'false', SITE_CPP: 'false', SITE_THEME_TOGGLE: 'false', SITE_DRAFTS: 'false' } },
+  { name: 'all-on', out: '.check/on', env: { SITE_BLOG: 'true', SITE_DESIGN: 'true', SITE_CPP: 'true', SITE_THEME_TOGGLE: 'true', SITE_SNOW: 'true', SITE_DRAFTS: 'true' } },
+  { name: 'all-off', out: '.check/off', env: { SITE_BLOG: 'false', SITE_DESIGN: 'false', SITE_CPP: 'false', SITE_THEME_TOGGLE: 'false', SITE_SNOW: 'false', SITE_DRAFTS: 'false' } },
 ];
 
 for (const v of variants) {
@@ -26,6 +26,7 @@ for (const v of variants) {
   if (existsSync(`${v.out}/cpp/arm-gcc/index.html`) !== on) fail(`${v.name}: C++ topic presence wrong`);
   if (home.includes('theme-toggle') !== on) fail(`${v.name}: theme toggle presence wrong`);
   if (home.includes("localStorage.getItem('theme')") !== on) fail(`${v.name}: theme script presence wrong`);
+  if (home.includes('snow-canvas') !== on) fail(`${v.name}: snow presence wrong`);
   if (!home.includes('data-theme="light"')) fail(`${v.name}: light default missing`);
   console.log(`✓ ${v.name} OK`);
 }

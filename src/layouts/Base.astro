@@ -4,6 +4,7 @@ import { site } from '../../site.config';
 import TopBar from '../components/TopBar.astro';
 import Footer from '../components/Footer.astro';
 import Lightbox from '../components/Lightbox.astro';
+import Snow from '../components/Snow.astro';
 
 interface Props {
   title?: string;
@@ -66,6 +67,16 @@ const ogImage = image ? new URL(image, Astro.site).href : undefined;
         </script>
       )
     }
+    {/* Snow on/off before paint, from the visitor's snowflake button choice (on unless they turned it off). */}
+    {
+      site.features.snow && (
+        <script is:inline>
+          try {
+            if (localStorage.getItem('snow') === 'off') document.documentElement.dataset.snow = 'off';
+          } catch (e) {}
+        </script>
+      )
+    }
   </head>
   <body>
     <a class="sr-only skip" href="#main">Skip to content</a>
@@ -75,6 +86,8 @@ const ogImage = image ? new URL(image, Astro.site).href : undefined;
     </main>
     <Footer />
     <Lightbox />
+    {/* Seasonal snow. Turn it off with features.snow in site.config.ts. */}
+    {site.features.snow && <Snow />}
     {/* Visitor stats (GoatCounter). Off until site.goatcounter is set, and never counts local dev visits. */}
     {
       import.meta.env.PROD && site.goatcounter && (

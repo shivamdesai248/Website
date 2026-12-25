@@ -1,0 +1,46 @@
+---
+/**
+ * Seasonal snow over the page (on/off with `features.snow` in site.config.ts, and per
+ * visitor with the snowflake button in the top bar).
+ * The canvas sits above the content but under the top bar, the phone menu and the
+ * lightbox, and never takes clicks. The physics lives in src/lib/snow.ts.
+ */
+---
+<canvas class="snow-canvas" aria-hidden="true"></canvas>
+
+<script>
+  import { startSnow, type SnowControl } from '../lib/snow';
+
+  const canvas = document.querySelector<HTMLCanvasElement>('.snow-canvas');
+  // Visitors who ask for less motion get no snow at all.
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!canvas || calm) {
+    canvas?.remove();
+  } else {
+    let snow: SnowControl | null = null;
+    const isOn = () => document.documentElement.dataset.snow !== 'off';
+    if (isOn()) snow = startSnow(canvas);
+    // The snowflake button in the top bar.
+    window.addEventListener('snowchange', () => {
+      if (isOn()) {
+        if (snow) snow.setEnabled(true);
+        else snow = startSnow(canvas, { fresh: true });
+      } else {
+        snow?.setEnabled(false);
+      }
+    });
+  }
+</script>
+
+<style>
+  .snow-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    /* Over the page, under the top bar (40), the phone menu (39) and the lightbox (60). */
+    z-index: 38;
+    pointer-events: none;
+  }
+</style>
